@@ -1,4 +1,4 @@
-# Courir Fonsegrives 2
+# Courir Fonsegrives
 
 Site de Courir Fonsegrives, club de course à pied de Quint-Fonsegrives.
 
