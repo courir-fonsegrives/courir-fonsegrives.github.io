@@ -172,6 +172,8 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
 /* Le jeu « Qui est-ce ? » : tout découle de data-mode sur la section et d'aria-pressed sur chaque carte. */
 .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5rem}
 .jouer{font:600 .95rem/1.2 var(--body);color:#fff;background:transparent;border:2px solid var(--line);border-radius:2rem;padding:.4rem 1rem;margin-bottom:1.5rem;cursor:pointer;transition:border-color .2s,color .2s}
+.jouer{position:relative}
+.jouer::before{content:"";position:absolute;inset:-.45rem 0} /* zone tactile de 44 px sans épaissir le bouton */
 .jouer:hover{border-color:var(--yellow);color:var(--yellow)}
 .jouer[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
 .regle{display:none;margin-top:1.25rem;max-width:33em}
@@ -243,7 +245,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   <div class="cap">
     <h1>Le samedi matin, quelque part entre la Saune et Lauzerville</h1>
     <p class="lede">Courir Fonsegrives est le club de course à pied de Quint-Fonsegrives. Trois sorties par semaine, au départ de la salle Patrick Pépi.</p>
-    <a class="btn" href="mailto:courirfonsegrives31@gmail.com?subject=S%C3%A9ance%20d%27essai">Venir courir samedi, 9 h</a>
+    <a class="btn" href="mailto:courirfonsegrives31@gmail.com?subject=S%C3%A9ance%20d%27essai">Écrire au club pour courir samedi, 9 h</a>
   </div>
 </div>
 
@@ -267,7 +269,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 </div></section>
 
 <section class="y balade" id="balade"><div class="in">
-  <a href="http://www.baladedelasaune.fr"><img src="photos/affiche-balade-2026.jpg" width="1241" height="1755" alt="Affiche de la Balade de la Saune 2026." loading="lazy"></a>
+  <a href="http://www.baladedelasaune.fr" tabindex="-1" aria-hidden="true"><img src="photos/affiche-balade-2026.jpg" width="1241" height="1755" alt="Affiche de la Balade de la Saune 2026." loading="lazy"></a>
   <div>
     <h2>La Balade de la Saune</h2>
     <p class="d">Prochaine édition en octobre 2027</p>
@@ -309,11 +311,11 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 <section class="b board" id="bureau"><div class="in">
   <h2>Le bureau</h2>
   <ul class="people">
-    <li><img src="photos/bureau/ludivine-querbes.jpg" alt="Ludivine Querbes" width="104" height="136" loading="lazy"><b>Ludivine Querbes</b><span>Présidente</span><a href="tel:+33632510183">06 32 51 01 83</a></li>
-    <li><img src="photos/bureau/jacques-oubrier.png" alt="Jacques Oubrier" width="104" height="136" loading="lazy"><b>Jacques Oubrier</b><span>Vice-président, association</span></li>
-    <li><img src="photos/bureau/sacha-foucher.jpg" alt="Sacha Foucher" width="104" height="136" loading="lazy"><b>Sacha Foucher</b><span>Vice-président, Balade</span></li>
-    <li><img src="photos/bureau/helene-voirin.jpg" alt="Hélène Voirin" width="104" height="136" loading="lazy"><b>Hélène Voirin</b><span>Trésorière</span></li>
-    <li><img src="photos/bureau/fanny-yessad.png" alt="Fanny Yessad" width="104" height="136" loading="lazy"><b>Fanny Yessad</b><span>Secrétaire</span></li>
+    <li><img src="photos/bureau/ludivine-querbes.jpg" alt="" width="104" height="136" loading="lazy"><b>Ludivine Querbes</b><span>Présidente</span><a href="tel:+33632510183">06 32 51 01 83</a></li>
+    <li><img src="photos/bureau/jacques-oubrier.png" alt="" width="104" height="136" loading="lazy"><b>Jacques Oubrier</b><span>Vice-président, association</span></li>
+    <li><img src="photos/bureau/sacha-foucher.jpg" alt="" width="104" height="136" loading="lazy"><b>Sacha Foucher</b><span>Vice-président, Balade</span></li>
+    <li><img src="photos/bureau/helene-voirin.jpg" alt="" width="104" height="136" loading="lazy"><b>Hélène Voirin</b><span>Trésorière</span></li>
+    <li><img src="photos/bureau/fanny-yessad.png" alt="" width="104" height="136" loading="lazy"><b>Fanny Yessad</b><span>Secrétaire</span></li>
   </ul>
   <a class="mail" href="mailto:courirfonsegrives31@gmail.com">courirfonsegrives31@gmail.com</a>
   <div class="txt">
