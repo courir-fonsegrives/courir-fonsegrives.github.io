@@ -186,6 +186,8 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
 /* Le jeu « Qui est-ce ? » : tout découle de data-mode sur la section et d'aria-pressed sur chaque carte. */
 .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1.5rem}
 .jouer{font:600 .95rem/1.2 var(--body);color:#fff;background:transparent;border:2px solid var(--line);border-radius:2rem;padding:.4rem 1rem;margin-bottom:1.5rem;cursor:pointer;transition:border-color .2s,color .2s}
+.jouer{position:relative}
+.jouer::before{content:"";position:absolute;inset:-.45rem 0} /* zone tactile de 44 px sans épaissir le bouton */
 .jouer:hover{border-color:var(--yellow);color:var(--yellow)}
 .jouer[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
 .regle{display:none;margin-top:1.25rem;max-width:33em}
