@@ -304,7 +304,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   <h2>{{ bureau.titre }}</h2>
   <ul class="people">
     {%- for membre in bureau.membres %}
-    <li>{%- if membre.photo %}<img src="{{ membre.photo }}" alt="{{ membre.nom }}" width="104" height="136" loading="lazy">{% endif %}<b>{{ membre.nom }}</b><span>{{ membre.role }}</span>
+    <li>{%- if membre.photo %}<img src="{{ membre.photo }}" alt="" width="104" height="136" loading="lazy">{% endif %}<b>{{ membre.nom }}</b><span>{{ membre.role }}</span>
       {%- if membre.telephone %}<a href="tel:{{ membre.telephone | remove: " " | remove_first: "0" | prepend: "+33" }}">{{ membre.telephone }}</a>{% endif %}</li>
     {%- endfor %}
   </ul>
