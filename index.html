@@ -276,7 +276,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 </div></section>
 
 <section class="y balade" id="balade"><div class="in">
-  <a href="{{ balade.site }}"><img src="{{ balade.affiche }}" width="1241" height="1755" alt="{{ balade.affiche_description }}" loading="lazy"></a>
+  <a href="{{ balade.site }}" tabindex="-1" aria-hidden="true"><img src="{{ balade.affiche }}" width="1241" height="1755" alt="{{ balade.affiche_description }}" loading="lazy"></a>
   <div>
     <h2>{{ balade.titre }}</h2>
     <p class="d">{{ balade.date_course }}</p>
