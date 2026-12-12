@@ -273,7 +273,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   <h2>{{ semaine.titre }}</h2>
   <ul class="times">
     {%- for sortie in semaine.sorties %}
-    <li><h3>{{ sortie.jour }}</h3><p class="txt">{{ sortie.texte }}</p></li>
+    <li><h3>{{ sortie.jour }}</h3><div class="txt">{{ sortie.texte | markdownify }}</div></li>
     {%- endfor %}
   </ul>
   <div class="txt">{{ semaine.content }}</div>
