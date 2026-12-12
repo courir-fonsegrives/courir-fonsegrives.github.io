@@ -34,7 +34,7 @@ CNAME                le nom de domaine du site ; ne pas le supprimer
 |---|---|
 | `accueil.md` | La grande photo, le titre et le bouton du haut. Le titre d'onglet et la description servent aussi à l'aperçu des liens partagés |
 | `presentation.md` | « Course à pied, plaisir et convivialité… » |
-| `semaine.md` | Les trois sorties de la semaine |
+| `semaine.md` | Les sorties proposées chaque semaine |
 | `balade.md` | La Balade de la Saune |
 | `adhesion.md` | Les tarifs et comment adhérer |
 | `bureau.md` | Les membres du bureau, leurs photos, l'adresse mail et la page Strava du club |

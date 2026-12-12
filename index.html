@@ -139,6 +139,7 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
 .times li{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:.25rem 3rem;align-items:baseline;padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--line-w)}
 .times h3{font-size:clamp(2.6rem,5vw,4rem);line-height:.9;white-space:nowrap}
 .week .btn{margin-top:2rem}
+.times+.txt{margin-top:1.5rem}
 
 /* La Balade */
 .balade .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center}
@@ -251,7 +252,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="wm" href="#contenu" aria-label="Courir Fonsegrives, haut de page">Cour<i>i</i>r Fonsegr<i>i</i>ves</a>
-  <nav aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#presentation">Le club</a><a href="#semaine">Semaine</a><a href="#balade">Balade</a><a href="#adhesion">Adhésion</a><a href="#bureau">Bureau</a><a href="#membres">Membres</a><a href="#partenaires">Partenaires</a></nav>
+  <nav aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#presentation">Le club</a><a href="#semaine">Entraînement</a><a href="#balade">Balade</a><a href="#adhesion">Adhésion</a><a href="#bureau">Bureau</a><a href="#membres">Membres</a><a href="#partenaires">Partenaires</a></nav>
 </header>
 <main id="contenu" tabindex="-1">
 <div class="hero" id="accueil">
@@ -275,6 +276,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
     <li><h3>{{ sortie.jour }}</h3><p class="txt">{{ sortie.texte }}</p></li>
     {%- endfor %}
   </ul>
+  <div class="txt">{{ semaine.content }}</div>
 </div></section>
 
 <section class="y balade" id="balade"><div class="in">

@@ -1,10 +1,11 @@
 ---
-titre: "Trois sorties par semaine"
+titre: "Deux sorties proposées chaque semaine"
 sorties:
   - jour: "Samedi, 9 h"
     texte: "Sortie en groupe. Départ du complexe Patrick Pépi, rendez-vous un peu avant 9 h devant la salle. Le bon jour pour une séance d'essai."
-  - jour: "Dimanche, 10 h"
-    texte: "Sortie en groupe. Même lieu, pour ceux qui ne sont pas disponibles le samedi."
   - jour: "Mercredi, 18 h 30"
-    texte: "Fractionné. Sur les chemins, dans les rues en pente de Fonsegrives ou sur la piste du collège, avec Sacha, notre coach. Demandez à intégrer le groupe WhatsApp."
+    texte: "Fractionné. Sur les chemins, dans les rues en pente de Fonsegrives ou sur la piste du collège, avec Sacha, notre coach."
 ---
+Le dimanche, une sortie en groupe se fait à la demande. L'heure et le lieu de départ sont fixés la veille dans le canal « Entraînement » de la communauté WhatsApp « Courir Fonsegrives ».
+
+Toutes les sorties s'organisent dans ce canal. On vous propose de rejoindre cette communauté à l'inscription.
