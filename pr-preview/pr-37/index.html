@@ -210,8 +210,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 @media (max-width:820px){
   /* Le nom du club (padding .75rem + .wm 2.8rem) sort de l'écran, seule la ligne du menu reste. */
   .top{top:-3.55rem;padding-bottom:0}
-  /* Le menu va jusqu'au bord de l'écran : un lien coupé par le bord se touche sur toute sa partie visible. */
-  .top nav{width:calc(100% + .25rem + var(--m));margin-right:calc(-1*var(--m));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:2rem;mask-image:linear-gradient(to right,#000 calc(100% - 2rem),transparent);font-size:.9rem}
+  .top nav{width:calc(100% + .5rem);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:2rem;mask-image:linear-gradient(to right,#000 calc(100% - 2rem),transparent);font-size:.9rem}
   .top nav a{white-space:nowrap}
   .times li,.balade .in,.join .g{grid-template-columns:minmax(0,1fr)}
   .partners li{grid-template-columns:minmax(0,1fr)}
@@ -239,7 +238,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="wm" href="#contenu" aria-label="Courir Fonsegrives, haut de page">Cour<i>i</i>r Fonsegr<i>i</i>ves</a>
-  <nav aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#presentation">Le club</a><a href="#semaine">Entraînement</a><a href="#balade">Balade</a><a href="#adhesion">Adhésion</a><a href="#bureau">Bureau</a><a href="#membres">Membres</a><a href="#partenaires">Partenaires</a></nav>
+  <nav aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#presentation">Le club</a><a href="#semaine">Entraînement</a><a href="#balade">Balade</a><a href="#adherer">Adhésion</a><a href="#bureau">Bureau</a><a href="#membres">Membres</a><a href="#partenaires">Partenaires</a></nav>
 </header>
 <main id="contenu" tabindex="-1">
 <div class="hero" id="accueil">
@@ -287,8 +286,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
     <a class="btn" href="http://www.baladedelasaune.fr">Aller sur baladedelasaune.fr</a>
   </div>
 </div></section>
-
-<section class="w join" id="adhesion"><div class="in">
+<section class="w join" id="adherer"><div class="in">
   <h2>Enfiler le maillot</h2>
   <div class="g">
     <table class="prices">
@@ -603,24 +601,6 @@ new ResizeObserver(function(e){var t=e[0].target;document.documentElement.style.
   });
   sec.querySelector(".tete").appendChild(bouton);
   mode("album");
-})();
-</script>
-<script>
-/* TEMPORAIRE, à retirer avant fusion : journal de diagnostic avec ?diag dans l'adresse. */
-if(/[?&]diag/.test(location.search))(function(){
-  var box=document.createElement("pre"),nav=document.querySelector(".top nav"),ad=nav.querySelector('[href="#adhesion"]');
-  box.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;max-height:45vh;overflow:auto;background:rgba(0,0,0,.85);color:#7f7;font:11px/1.35 monospace;padding:6px;white-space:pre-wrap;pointer-events:none";
-  document.body.appendChild(box);
-  function log(t){box.textContent=(t+"\n"+box.textContent).slice(0,4000);}
-  function r(e){var b=e.getBoundingClientRect();return Math.round(b.left)+"→"+Math.round(b.right);}
-  function nom(e){var a=e&&e.closest&&e.closest("a");return a?a.textContent:e?e.tagName.toLowerCase()+(e.className?"."+e.className:""):"rien";}
-  log(navigator.userAgent.replace(/^Mozilla\/5.0 /,"")+"\nécran "+innerWidth+" | menu "+r(nav)+" | Adhésion "+r(ad)+" | adresse "+location.hash);
-  ["touchstart","touchend","click"].forEach(function(t){addEventListener(t,function(e){
-    var p=e.changedTouches?e.changedTouches[0]:e,x=Math.round(p.clientX),y=Math.round(p.clientY);
-    log(t+" x="+x+" y="+y+" cible="+nom(e.target)+" | sous le doigt="+nom(document.elementFromPoint(x,y))+" | menu défilé de "+Math.round(nav.scrollLeft)+" | Adhésion "+r(ad));
-    if(t==="click")setTimeout(function(){var s=location.hash&&document.querySelector(location.hash);log("1,5 s après le clic : adresse "+location.hash+" | page à "+Math.round(scrollY)+" | haut de la section "+(s?Math.round(s.getBoundingClientRect().top)+", hauteur "+s.offsetHeight:"-"));},1500);
-  },{capture:true,passive:true});});
-  addEventListener("hashchange",function(){log("hashchange "+location.hash);});
 })();
 </script>
 </body>
