@@ -89,7 +89,7 @@ Pour en ajouter une, créer dans `anciennes-adresses/` un fichier nommé d'aprè
 ```yaml
 ---
 permalink: /index.php/adhesion
-redirect_to: /#adherer
+redirect_to: /#adhesion
 ---
 ```
 
