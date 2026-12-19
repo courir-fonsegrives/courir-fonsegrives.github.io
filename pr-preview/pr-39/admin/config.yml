@@ -4,11 +4,8 @@ backend:
   name: github
   repo: courir-fonsegrives/courir-fonsegrives.github.io
   branch: main
-  # PLACEHOLDER Volontaire : domaine .invalid non résolvable.
-  # Le pilote N'EST PAS utilisable à distance tant que cette URL n'est pas
-  # remplacée par celle du Worker OAuth cible. Voir README.md,
-  # « Entretenir le pilote Sveltia ». Ne pas reprendre l'URL du Worker
-  # du prototype ekans/courir-prototype.
+  # Placeholder volontaire : remplacer par l'URL du Worker OAuth cible (voir README,
+  # « Entretenir le pilote Sveltia »). Pilote inutilisable à distance tant que non remplacé.
   base_url: "https://auth-worker.invalid"
 
 app_title: "Courir Fonsegrives"
@@ -23,27 +20,19 @@ publish_mode:
 media_folder: /photos
 public_folder: /photos
 
-# Médiathèque autonome en lecture seule : on peut y voir, copier et télécharger
-# les fichiers, mais pas les y téléverser, modifier ou supprimer hors entrée.
-# Une image jointe à une rubrique via son champ suit la PR de cette rubrique.
 asset_library:
   readonly: true
 
 media_libraries:
   default:
     config:
-      # 2 Mio, comme MAX_IMAGE_SIZE de scripts/valider_contenus.rb.
       max_file_size: 2097152
-      # Dans le sélecteur d'assets d'un champ, ne proposer que les assets
-      # du dossier du champ (photos/).
       folders: [field]
 
 collections:
   - name: pilot_content
     label: "Pilote Sveltia"
     description: "Pilote limité à l'accueil et à la balade. Après relecture, un mainteneur fusionne la PR sur GitHub."
-    # Masque les commandes de publication dans l'interface. Ce n'est pas une
-    # protection GitHub : main doit rester protégée et relue humainement.
     publish: false
     files:
       - name: home
@@ -60,9 +49,6 @@ collections:
             required: true
             choose_url: false
             media_folder: /photos
-            # Chemin relatif volontaire : fonctionne sur le domaine principal
-            # et dans les previews en sous-dossier (pr-preview/pr-N/).
-            # Ne pas remplacer par /photos (absolu, refusé par le validateur).
             public_folder: ./photos
           - { name: photo_description, label: "Description de la photo", widget: text, required: true }
           - { name: titre_onglet, label: "Titre de l’onglet", widget: string, required: true }
@@ -84,5 +70,4 @@ collections:
           - { name: affiche_description, label: "Description de l’affiche", widget: text, required: true }
           - { name: site, label: "Adresse du site", widget: string, required: true }
           - { name: bouton, label: "Texte du bouton", widget: string, required: true }
-          # Corps Markdown de la rubrique, après le second ---.
           - { name: body, label: "Texte de la balade", widget: markdown, required: false }
