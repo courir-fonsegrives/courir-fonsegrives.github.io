@@ -30,9 +30,9 @@ media_libraries:
       folders: [field]
 
 collections:
-  - name: pilot_content
-    label: "Pilote Sveltia"
-    description: "Pilote limité à l'accueil et à la balade. Après relecture, un mainteneur fusionne la PR sur GitHub."
+  - name: rubriques
+    label: "Rubriques du site"
+    description: "Rubriques du site couvertes par Sveltia. Après relecture, un mainteneur fusionne la PR sur GitHub."
     publish: false
     files:
       - name: home
@@ -70,4 +70,50 @@ collections:
           - { name: affiche_description, label: "Description de l’affiche", widget: text, required: true }
           - { name: site, label: "Adresse du site", widget: string, required: true }
           - { name: bouton, label: "Texte du bouton", widget: string, required: true }
-          - { name: body, label: "Texte de la balade", widget: markdown, required: false }
+          - { name: body, label: "Texte de la balade", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: presentation
+        label: "Présentation"
+        file: "_rubriques/presentation.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - { name: body, label: "Texte de la présentation", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: mentions
+        label: "Mentions légales"
+        file: "_rubriques/mentions.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - name: editeur
+            label: "Éditeur"
+            widget: object
+            required: true
+            fields:
+              - { name: nom, label: "Nom", widget: string, required: true }
+              - { name: statut, label: "Statut", widget: string, required: true }
+              - name: siege
+                label: "Siège"
+                widget: object
+                required: true
+                fields:
+                  - { name: adresse, label: "Adresse", widget: string, required: true }
+                  - { name: code_postal, label: "Code postal", widget: string, required: true }
+                  - { name: ville, label: "Ville", widget: string, required: true }
+              - { name: rna, label: "RNA", widget: string, required: true }
+              - { name: email, label: "Email", widget: string, required: true }
+          - name: directeur_publication
+            label: "Directeur de la publication"
+            widget: object
+            required: true
+            fields:
+              - { name: nom, label: "Nom", widget: string, required: true }
+              - { name: qualite, label: "Qualité", widget: string, required: true }
+          - name: hebergeur
+            label: "Hébergeur"
+            widget: object
+            required: true
+            fields:
+              - { name: nom, label: "Nom", widget: string, required: true }
+              - { name: adresse, label: "Adresse", widget: string, required: true }
+              - { name: site, label: "Site", widget: string, required: true, hint: "Adresse http(s) complète (ex. https://github.com)." }
+          - { name: body, label: "Texte des mentions", widget: markdown, required: false, modes: [raw, rich_text] }
