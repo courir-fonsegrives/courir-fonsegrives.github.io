@@ -1,6 +1,6 @@
 ---
 titre: coucou
-chapo: Courir Fonsegrives est le club de course à pied de Quint-Fonsegrives. Deux sorties proposées chaque semaine, au départ de la salle Patrick Pépi.
+chapo: prout
 bouton: Écrire au club pour courir samedi, 9 h
 photo: photos/accueil.jpg
 photo_description: Des coureurs sur l'herbe, à l'automne, vus à hauteur de jambes.
