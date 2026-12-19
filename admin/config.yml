@@ -4,9 +4,9 @@ backend:
   name: github
   repo: courir-fonsegrives/courir-fonsegrives.github.io
   branch: main
-  # Placeholder volontaire : remplacer par l'URL du Worker OAuth cible (voir README,
-  # « Entretenir le pilote Sveltia »). Pilote inutilisable à distance tant que non remplacé.
-  base_url: "https://auth-worker.invalid"
+  # OAuth désactivé volontairement : accès uniquement par token (PAT),
+  # sans Worker Cloudflare. Ne pas réintroduire base_url sans décision inverse.
+  auth_methods: [token]
 
 app_title: "Courir Fonsegrives"
 site_url: "https://courir-fonsegrives.fr/"

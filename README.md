@@ -42,9 +42,9 @@ Ne modifiez pas `index.html`, `_config.yml`, `.github/workflows/` ou `gh-pages` 
 
 Le pilote Sveltia CMS a été mergé (PR #39, le 2026-12-19). Il ne concerne que `_rubriques/accueil.md` et `_rubriques/balade.md` ; toutes les autres rubriques se modifient toujours manuellement, comme décrit ci-dessus. L'admin est disponible sur [courir-fonsegrives.fr/admin/](https://courir-fonsegrives.fr/admin/) et sur chaque preview (ajoutez `admin/` à l'URL de l'aperçu).
 
-**OAuth n'est pas encore configuré** : `admin/config.yml` contient le placeholder `https://auth-worker.invalid` (domaine non résolvable), donc le bouton de connexion OAuth échouera. En attendant, la connexion par **token personnel (PAT)** fonctionne : bouton **« Sign In with Token »** sur l'écran de login (voir « Entretenir le pilote Sveltia » plus bas).
+**OAuth est désactivé volontairement** (`auth_methods: [token]`) : pas de Worker Cloudflare, seule la connexion par **token personnel (PAT)** est possible — bouton **« Sign In with Token »** sur l'écran de login (voir « Entretenir le pilote Sveltia » plus bas).
 
-Mode d'emploi actuel (par PAT) :
+Mode d'emploi :
 
 1. Ouvrez [l'admin](https://courir-fonsegrives.fr/admin/) (ou `admin/` sur une preview).
 2. Cliquez sur **« Sign In with Token »** et collez un PAT *fine-grained* limité à ce dépôt, avec **Contents** et **Pull requests** en lecture/écriture (sans la permission Pull requests, l'enregistrement échoue à la création de la PR). Ne partagez jamais ce token et ne le commitez pas.
@@ -62,8 +62,8 @@ Limites du pilote : deux rubriques seulement, images limitées à 2 Mio et au do
 
 #### Checklist du pilote (état au 2026-12-19)
 
-- [x] Connexion à l'admin déployé par PAT (« Sign In with Token »), en attendant OAuth.
-- [ ] OAuth avec la GitHub App et les domaines cibles (`ALLOWED_DOMAINS`) — placeholder toujours en place.
+- [x] Connexion à l'admin déployé par PAT (« Sign In with Token »).
+- [x] OAuth désactivé volontairement (`auth_methods: [token]`) : aucun Worker Cloudflare, seul l'accès par token est possible.
 - [x] Création automatique d'une PR par Sveltia, sans commit direct sur `main` (constaté : PR #40/#41 sur branches `cms/pilot_content/...`, `main` intact ; PR de test fermées depuis).
 - [ ] Ajout et remplacement d'une image à distance.
 - [ ] Absence de publication depuis l'admin d'une preview (boutons masqués à vérifier visuellement).
@@ -137,9 +137,7 @@ ruby scripts/valider_contenus.rb
 
 - `admin/index.html` charge le CDN officiel **sans version épinglée** (`https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js`). Seule la dernière version de Sveltia est maintenue : surveillez les [versions](https://github.com/sveltia/sveltia-cms/releases) et la [politique de sécurité](https://github.com/sveltia/sveltia-cms/blob/main/SECURITY.md), et testez le pilote après chaque changement majeur. L'URL du CDN peut être épinglée à une version si un gel devient nécessaire.
 - `admin/config.yml` est limité aux deux fichiers du pilote. Toute extension aux autres rubriques demande une PR séparée, avec validation, aperçus et tests mobile et ordinateur portable.
-- **OAuth reste à configurer** : `backend.base_url` vaut `https://auth-worker.invalid` (placeholder) ; le bouton OAuth échouera tant qu'il n'est pas remplacé. Depuis le merge de la PR #39, `admin/` est déployé en production : en attendant OAuth, l'accès se fait par PAT (« Sign In with Token »), réservé aux détenteurs d'un token avec écriture sur le dépôt. Ne reprenez pas l'URL du Worker du prototype `ekans/courir-prototype`.
-- OAuth utilise le [Worker officiel Sveltia](https://github.com/sveltia/sveltia-cms-auth) (Cloudflare Workers) et une **GitHub App limitée à `courir-fonsegrives/courir-fonsegrives.github.io`** : permissions **Contents** et **Pull requests** en lecture/écriture, **Metadata** en lecture (automatique), **Workflows : aucun accès**. URL de redirection : `<URL_DU_WORKER>/callback`. Installez l'app sur le seul dépôt cible (« Only select repositories »). Les éditeurs ont besoin du rôle GitHub **Write**. Ne créez aucune app et ne déployez aucun Worker sans accord explicite.
-- Variables du Worker, configurées dans Cloudflare, **jamais dans le dépôt** : `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, et `ALLOWED_DOMAINS` = `courir-fonsegrives.fr, courir-fonsegrives.github.io`. Syntaxe officielle du Worker : liste de **noms d'hôte séparés par des virgules**, sans port ni protocole ; seul le hostname est comparé, donc `courir-fonsegrives.github.io` couvre aussi les previews en sous-dossier (`pr-preview/pr-N/`). Voir le [README officiel du Worker](https://github.com/sveltia/sveltia-cms-auth).
+- **OAuth désactivé volontairement** (`backend.auth_methods: [token]`) : aucun Worker Cloudflare n'est nécessaire ni souhaité, ni GitHub App OAuth. L'accès se fait uniquement par PAT *fine-grained* limité à ce dépôt (Contents + Pull requests en lecture/écriture), via le bouton « Sign In with Token ». Ne réintroduisez pas `base_url` ni `auth_methods: [oauth]` sans décision inverse.
 - Les chemins `./photos` des champs image sont intentionnels : relatifs, ils fonctionnent sur le domaine principal et dans les previews en sous-dossier. Ne les remplacez pas par `/photos` — chemin absolu, refusé par `scripts/valider_contenus.rb` — sans tester les deux rendus.
 - `publish: false` et `direct_publish: false` retirent les commandes de publication de l'interface ; ce ne sont **pas** des protections GitHub. `main` doit refuser les pushes directs et exiger les contrôles ainsi qu'une relecture humaine. La médiathèque autonome (`asset_library.readonly: true`) est en lecture seule ; une image jointe à une rubrique via son champ suit la PR de cette rubrique.
 - **`main` n'est pas protégée** (constat API au 2026-12-19 : « Branch not protected ») : activez une règle de protection (PR obligatoire, approbation, checks requis, pushes directs bloqués) — les boutons masqués dans Sveltia ne suffisent pas.
