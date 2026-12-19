@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: courir-fonsegrives/courir-fonsegrives.github.io
+  branch: main
+  # PLACEHOLDER Volontaire : domaine .invalid non résolvable.
+  # Le pilote N'EST PAS utilisable à distance tant que cette URL n'est pas
+  # remplacée par celle du Worker OAuth cible. Voir README.md,
+  # « Entretenir le pilote Sveltia ». Ne pas reprendre l'URL du Worker
+  # du prototype ekans/courir-prototype.
+  base_url: "https://auth-worker.invalid"
+
+app_title: "Courir Fonsegrives"
+site_url: "https://courir-fonsegrives.fr/"
+show_preview_links: false
+
+publish_mode:
+  type: editorial_workflow
+  direct_publish: false
+  allow_incomplete_drafts: false
+
+media_folder: /photos
+public_folder: /photos
+
+# Médiathèque autonome en lecture seule : on peut y voir, copier et télécharger
+# les fichiers, mais pas les y téléverser, modifier ou supprimer hors entrée.
+# Une image jointe à une rubrique via son champ suit la PR de cette rubrique.
+asset_library:
+  readonly: true
+
+media_libraries:
+  default:
+    config:
+      # 2 Mio, comme MAX_IMAGE_SIZE de scripts/valider_contenus.rb.
+      max_file_size: 2097152
+      # Dans le sélecteur d'assets d'un champ, ne proposer que les assets
+      # du dossier du champ (photos/).
+      folders: [field]
+
+collections:
+  - name: pilot_content
+    label: "Pilote Sveltia"
+    description: "Pilote limité à l'accueil et à la balade. Après relecture, un mainteneur fusionne la PR sur GitHub."
+    # Masque les commandes de publication dans l'interface. Ce n'est pas une
+    # protection GitHub : main doit rester protégée et relue humainement.
+    publish: false
+    files:
+      - name: home
+        label: "Accueil"
+        file: "_rubriques/accueil.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - { name: chapo, label: "Introduction", widget: text, required: true }
+          - { name: bouton, label: "Texte du bouton", widget: string, required: true }
+          - name: photo
+            label: "Photo"
+            widget: image
+            required: true
+            choose_url: false
+            media_folder: /photos
+            # Chemin relatif volontaire : fonctionne sur le domaine principal
+            # et dans les previews en sous-dossier (pr-preview/pr-N/).
+            # Ne pas remplacer par /photos (absolu, refusé par le validateur).
+            public_folder: ./photos
+          - { name: photo_description, label: "Description de la photo", widget: text, required: true }
+          - { name: titre_onglet, label: "Titre de l’onglet", widget: string, required: true }
+          - { name: description_moteurs, label: "Description pour les moteurs de recherche", widget: text, required: true }
+      - name: walk
+        label: "Balade de la Saune"
+        file: "_rubriques/balade.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - { name: date_course, label: "Date ou prochaine édition", widget: string, required: true }
+          - name: affiche
+            label: "Affiche"
+            widget: image
+            required: true
+            choose_url: false
+            media_folder: /photos
+            public_folder: ./photos
+          - { name: affiche_description, label: "Description de l’affiche", widget: text, required: true }
+          - { name: site, label: "Adresse du site", widget: string, required: true }
+          - { name: bouton, label: "Texte du bouton", widget: string, required: true }
+          # Corps Markdown de la rubrique, après le second ---.
+          - { name: body, label: "Texte de la balade", widget: markdown, required: false }
