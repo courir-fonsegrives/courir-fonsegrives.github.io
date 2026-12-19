@@ -19,3 +19,7 @@ include: [CNAME]
 plugins: [jekyll-redirect-from]
 redirect_from:
   json: false
+
+exclude:
+  - README.md
+  - scripts

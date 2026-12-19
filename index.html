@@ -342,7 +342,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   <ul class="partners">
     {%- for p in partenaires.partenaires %}
     <li>
-      <div>{% if p.site %}<a href="{{ p.site }}">{% endif %}<img src="{{ p.logo }}" alt="{{ p.nom }}" width="{{ p.logo_largeur }}" height="{{ p.logo_hauteur }}" loading="lazy">{% if p.site %}</a>{% endif %}</div>
+      <div>{% if p.site %}<a href="{{ p.site }}">{% endif %}<img src="{{ p.logo }}" alt="{{ p.nom }}" loading="lazy">{% if p.site %}</a>{% endif %}</div>
       <div>
         <h3>{{ p.nom }}</h3>
         <p>{{ p.texte }}</p>
@@ -382,45 +382,45 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 </main>
 <footer><span>© {{ site.time | date: "%Y" }} Courir Fonsegrives, association adhérente de l'USQF</span><span>Quint-Fonsegrives, Haute-Garonne</span><a href="#mentions">Mentions légales</a></footer>
 <script>
-new ResizeObserver(function(e){var t=e[0].target;document.documentElement.style.scrollPaddingTop=t.offsetHeight+parseFloat(getComputedStyle(t).top)+"px";}).observe(document.querySelector(".top"));
+new ResizeObserver(function(entries){var header=entries[0].target;document.documentElement.style.scrollPaddingTop=header.offsetHeight+parseFloat(getComputedStyle(header).top)+"px";}).observe(document.querySelector(".top"));
 (function(){
-  var sec=document.getElementById("membres"),ul=document.getElementById("polas"),score=document.getElementById("score");
-  var cache={% include json.html valeur=membres.jeu_cache %},lis=[].slice.call(ul.children),cartes=[].slice.call(ul.querySelectorAll("li:not(.sans) .pola"));
-  var bouton=document.createElement("button");bouton.type="button";bouton.className="jouer";bouton.textContent={% include json.html valeur=membres.jeu %};
-  function compter(){score.textContent=ul.querySelectorAll('[aria-pressed="true"]').length+" / "+cartes.length;}
-  function melanger(t){
-    t=t.slice();
-    for(var i=t.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=t[i];t[i]=t[j];t[j]=x;}
-    return t;
+  var section=document.getElementById("membres"),list=document.getElementById("polas"),score=document.getElementById("score");
+  var hiddenLabel={% include json.html valeur=membres.jeu_cache %},items=[].slice.call(list.children),cards=[].slice.call(list.querySelectorAll("li:not(.sans) .pola"));
+  var button=document.createElement("button");button.type="button";button.className="jouer";button.textContent={% include json.html valeur=membres.jeu %};
+  function updateScore(){score.textContent=list.querySelectorAll('[aria-pressed="true"]').length+" / "+cards.length;}
+  function shuffle(array){
+    array=array.slice();
+    for(var index=array.length-1;index>0;index--){var swapIndex=Math.floor(Math.random()*(index+1)),temp=array[index];array[index]=array[swapIndex];array[swapIndex]=temp;}
+    return array;
   }
-  function montrer(c,vu){
-    c.setAttribute("aria-pressed",vu?"true":"false");
-    c.setAttribute("aria-label",vu?c.querySelector("p").textContent:cache);
+  function showName(card,visible){
+    card.setAttribute("aria-pressed",visible?"true":"false");
+    card.setAttribute("aria-label",visible?card.querySelector("p").textContent:hiddenLabel);
   }
-  function mode(m){
-    var jeu=m==="jeu";
-    sec.setAttribute("data-mode",m);
-    bouton.setAttribute("aria-pressed",jeu?"true":"false");
-    (jeu?melanger(lis):lis).forEach(function(li){ul.appendChild(li);});
-    cartes.forEach(function(c){
-      c.querySelector("img").alt=jeu?"":c.querySelector("p").textContent;
-      if(jeu){c.setAttribute("role","button");c.tabIndex=0;montrer(c,false);}
-      else ["role","tabindex","aria-pressed","aria-label"].forEach(function(a){c.removeAttribute(a);});
+  function setMode(newMode){
+    var game=newMode==="jeu";
+    section.setAttribute("data-mode",newMode);
+    button.setAttribute("aria-pressed",game?"true":"false");
+    (game?shuffle(items):items).forEach(function(item){list.appendChild(item);});
+    cards.forEach(function(card){
+      card.querySelector("img").alt=game?"":card.querySelector("p").textContent;
+      if(game){card.setAttribute("role","button");card.tabIndex=0;showName(card,false);}
+      else ["role","tabindex","aria-pressed","aria-label"].forEach(function(attribute){card.removeAttribute(attribute);});
     });
-    compter();
+    updateScore();
   }
-  function retourner(c){montrer(c,c.getAttribute("aria-pressed")!=="true");compter();}
-  function carte(e){return e.target.closest('[role="button"]');}
-  bouton.addEventListener("click",function(){mode(sec.getAttribute("data-mode")==="jeu"?"album":"jeu");});
-  ul.addEventListener("click",function(e){var c=carte(e);if(c)retourner(c);});
-  ul.addEventListener("keydown",function(e){
-    var c=carte(e);
-    if(!c||(e.key!=="Enter"&&e.key!==" "))return;
-    e.preventDefault();
-    if(!e.repeat)retourner(c);
+  function toggleCard(card){showName(card,card.getAttribute("aria-pressed")!=="true");updateScore();}
+  function getCard(event){return event.target.closest('[role="button"]');}
+  button.addEventListener("click",function(){setMode(section.getAttribute("data-mode")==="jeu"?"album":"jeu");});
+  list.addEventListener("click",function(event){var card=getCard(event);if(card)toggleCard(card);});
+  list.addEventListener("keydown",function(event){
+    var card=getCard(event);
+    if(!card||(event.key!=="Enter"&&event.key!==" "))return;
+    event.preventDefault();
+    if(!event.repeat)toggleCard(card);
   });
-  sec.querySelector(".tete").appendChild(bouton);
-  mode("album");
+  section.querySelector(".tete").appendChild(button);
+  setMode("album");
 })();
 </script>
 </body>
