@@ -38,9 +38,9 @@ Ne modifiez pas `index.html`, `_config.yml`, `.github/workflows/` ou `gh-pages` 
 4. Ouvrez le lien d'aperçu ajouté dans les commentaires de la PR et vérifiez le résultat.
 5. Après relecture, fusionnez la PR. Le site est mis à jour environ une minute plus tard.
 
-### Pilote Sveltia CMS : accueil et balade
+### Sveltia CMS : les rubriques du site
 
-Le pilote Sveltia CMS a été mergé (PR #39, le 2026-12-19). Il ne concerne que `_rubriques/accueil.md` et `_rubriques/balade.md` ; toutes les autres rubriques se modifient toujours manuellement, comme décrit ci-dessus. L'admin est disponible sur [courir-fonsegrives.fr/admin/](https://courir-fonsegrives.fr/admin/) et sur chaque preview (ajoutez `admin/` à l'URL de l'aperçu).
+Sveltia CMS couvre les rubriques déclarées dans `admin/config.yml` (extension aux autres rubriques en cours, par PRs empilées). Les rubriques non couvertes se modifient toujours manuellement, comme décrit ci-dessus. L'admin est disponible sur [courir-fonsegrives.fr/admin/](https://courir-fonsegrives.fr/admin/) et sur chaque preview (ajoutez `admin/` à l'URL de l'aperçu).
 
 **OAuth est désactivé volontairement** (`auth_methods: [token]`) : pas de Worker Cloudflare, seule la connexion par **token personnel (PAT)** est possible — bouton **« Sign In with Token »** sur l'écran de login (voir « Entretenir le pilote Sveltia » plus bas).
 
@@ -48,7 +48,7 @@ Mode d'emploi :
 
 1. Ouvrez [l'admin](https://courir-fonsegrives.fr/admin/) (ou `admin/` sur une preview).
 2. Cliquez sur **« Sign In with Token »** et collez un PAT *fine-grained* limité à ce dépôt, avec **Contents** et **Pull requests** en lecture/écriture (sans la permission Pull requests, l'enregistrement échoue à la création de la PR). Ne partagez jamais ce token et ne le commitez pas.
-3. Ouvrez **Pilote Sveltia**, puis **Accueil** ou **Balade de la Saune**.
+3. Ouvrez **Rubriques du site**, puis la rubrique voulue.
 4. Modifiez les champs. Pour une image, ajoutez ou remplacez le fichier dans `photos/` via le champ image, puis vérifiez sa description. Taille maximum : **2 Mio**.
 5. Cliquez sur **Enregistrer** : Sveltia crée une branche et une PR, sans commit direct sur `main`.
 6. Dans la PR, attendez les contrôles verts et ouvrez l'aperçu ajouté dans les commentaires. Vérifiez le rendu sur mobile et ordinateur portable.
@@ -56,7 +56,7 @@ Mode d'emploi :
 
 Les boutons de publication sont masqués dans Sveltia (`publish: false`, `direct_publish: false`), y compris sur une preview. **Masquer ces boutons ne remplace ni la protection de `main` ni une relecture humaine** — alors que `main` n'est actuellement **pas protégée** (voir la checklist ci-dessous).
 
-Limites du pilote : deux rubriques seulement, images limitées à 2 Mio et au dossier `photos/`, médiathèque autonome en lecture seule, aucun accès aux workflows GitHub.
+Limites : images limitées à 2 Mio et aux dossiers `photos/`, médiathèque autonome en lecture seule, aucun accès aux workflows GitHub. Seules les rubriques déclarées dans `admin/config.yml` sont éditables via Sveltia.
 
 **Formatage** : Sveltia réécrit le frontmatter **sans les guillemets YAML** et ajoute une ligne vide après le second `---`. Le validateur et Jekyll l'acceptent, mais cela s'écarte de la convention « gardez les guillemets » ci-dessous : à accepter (et ajuster la convention) ou à contraindre.
 
@@ -136,7 +136,7 @@ ruby scripts/valider_contenus.rb
 ### Entretenir le pilote Sveltia
 
 - `admin/index.html` charge le CDN officiel **sans version épinglée** (`https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js`). Seule la dernière version de Sveltia est maintenue : surveillez les [versions](https://github.com/sveltia/sveltia-cms/releases) et la [politique de sécurité](https://github.com/sveltia/sveltia-cms/blob/main/SECURITY.md), et testez le pilote après chaque changement majeur. L'URL du CDN peut être épinglée à une version si un gel devient nécessaire.
-- `admin/config.yml` est limité aux deux fichiers du pilote. Toute extension aux autres rubriques demande une PR séparée, avec validation, aperçus et tests mobile et ordinateur portable.
+- `admin/config.yml` déclare les rubriques éditables via Sveltia (extension en cours, par PRs empilées). Toute extension supplémentaire demande une PR séparée, avec validation, aperçus et tests mobile et ordinateur portable.
 - **OAuth désactivé volontairement** (`backend.auth_methods: [token]`) : aucun Worker Cloudflare n'est nécessaire ni souhaité, ni GitHub App OAuth. L'accès se fait uniquement par PAT *fine-grained* limité à ce dépôt (Contents + Pull requests en lecture/écriture), via le bouton « Sign In with Token ». Ne réintroduisez pas `base_url` ni `auth_methods: [oauth]` sans décision inverse.
 - Les chemins `./photos` des champs image sont intentionnels : relatifs, ils fonctionnent sur le domaine principal et dans les previews en sous-dossier. Ne les remplacez pas par `/photos` — chemin absolu, refusé par `scripts/valider_contenus.rb` — sans tester les deux rendus.
 - `publish: false` et `direct_publish: false` retirent les commandes de publication de l'interface ; ce ne sont **pas** des protections GitHub. `main` doit refuser les pushes directs et exiger les contrôles ainsi qu'une relecture humaine. La médiathèque autonome (`asset_library.readonly: true`) est en lecture seule ; une image jointe à une rubrique via son champ suit la PR de cette rubrique.
