@@ -1,7 +1,7 @@
 ---
 titre: coucou
 chapo: prout
-bouton: Écrire au club pour courir samedi, 9 h
+bouton: caca
 photo: photos/accueil.jpg
 photo_description: Des coureurs sur l'herbe, à l'automne, vus à hauteur de jambes.
 titre_onglet: Courir Fonsegrives · Le samedi matin, entre la Saune et Lauzerville
