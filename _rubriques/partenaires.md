@@ -3,8 +3,6 @@ titre: "Nos partenaires"
 partenaires:
   - nom: "Crystal Cyan Création"
     logo: "photos/partenaires/crystal-cyan-creation.jpg"
-    logo_largeur: 325
-    logo_hauteur: 502
     texte: "Créatrice de costumes et de fursuits."
     reseaux:
       - nom: Instagram
