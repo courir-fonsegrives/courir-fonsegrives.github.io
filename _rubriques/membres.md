@@ -85,7 +85,7 @@ membres:
     photo: photos/membres/flora-nn.jpg
   - prenom: Florence
     initiale: S
-    photo: photos/membres/florence-sl.jpg
+    photo: ./photos/membres/florence-sl.jpg
   - prenom: Florent
     initiale: J
   - prenom: Florian
@@ -113,6 +113,9 @@ membres:
   - prenom: Irène
     initiale: O
     photo: photos/membres/irene-or.jpg
+  - prenom: Irène
+    initiale: K
+    photo: ./photos/membres/ireneK.jpeg
   - prenom: Isabelle
     initiale: F
     photo: photos/membres/isabelle-fi.jpg
@@ -161,6 +164,7 @@ membres:
     initiale: J
   - prenom: Léa
     initiale: D
+    photo: ./photos/membres/lea.jpg
   - prenom: Lionel
     initiale: C
     photo: photos/membres/lionel-ct.jpg
@@ -216,6 +220,9 @@ membres:
   - prenom: Romain
     initiale: D
     photo: photos/membres/romain-dz.jpg
+  - prenom: Romain
+    initiale: G
+    photo: ./photos/membres/romain-ga.jpeg
   - prenom: Sacha
     initiale: F
     photo: photos/membres/sacha-fr.jpg
@@ -249,6 +256,9 @@ membres:
   - prenom: Valérie
     initiale: B
     photo: photos/membres/valerie-bi.jpg
+  - prenom: Virginie
+    initiale: L
+    photo: ./photos/membres/virginie.jpg
   - prenom: Wannes
     initiale: V
   - prenom: Xavier
@@ -257,14 +267,6 @@ membres:
   - prenom: Yann
     initiale: D
     photo: photos/membres/yann-dt.jpg
-  - prenom: Romain
-    initiale: G
-    photo: ./photos/membres/romain-ga.jpeg
-  - prenom: Irène
-    initiale: K
-  - prenom: Virginie
-    initiale: L
-    photo: ./photos/membres/virginie.jpg
 ---
 
 Les membres du club cette saison.
