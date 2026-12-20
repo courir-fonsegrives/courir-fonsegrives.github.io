@@ -1,17 +1,18 @@
 ---
-titre: "Enfiler le maillot"
+titre: Enfiler le maillot
 tarifs:
-  - libelle: "Résident de Fonsegrives"
-    prix: "30 €"
-  - libelle: "Couple de résidents"
-    prix: "55 €"
-  - libelle: "Hors commune"
-    prix: "33 €"
-  - libelle: "Couple hors commune"
-    prix: "62 €"
-  - libelle: "La tenue, tee-shirt ou débardeur, à la première inscription"
-    prix: "10 €"
+  - libelle: Résident de Fonsegrives
+    prix: 30 €
+  - libelle: Couple de résidents
+    prix: 55 €
+  - libelle: Hors commune
+    prix: 33 €
+  - libelle: Couple hors commune
+    prix: 62 €
+  - libelle: La tenue, tee-shirt ou débardeur, à la première inscription
+    prix: 10 €
 ---
+
 L'adhésion vaut pour la saison, du 1<sup>er</sup> septembre au 31 août. Vous pouvez vous inscrire à tout moment de l'année, et venir d'abord essayer un samedi matin.
 
 ### Pour adhérer
