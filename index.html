@@ -327,7 +327,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   <ul class="polas" id="polas">
     {%- for m in membres.membres %}
     {%- assign nom_affiche = m.prenom | append: " " | append: m.initiale | append: "." %}
-    <li{% unless m.photo %} class="sans"{% endunless %}><div class="pola">
+    <li data-prenom="{{ m.prenom }}" data-initiale="{{ m.initiale }}"{% unless m.photo %} class="sans"{% endunless %}><div class="pola">
       {%- if m.photo %}<img src="{{ m.photo }}" alt="{{ nom_affiche }}" loading="lazy">
       {%- else %}<span class="ini" role="img" aria-label="{{ nom_affiche }}">{{ m.prenom | slice: 0 }}{{ m.initiale }}</span>{% endif -%}
       <p aria-hidden="true">{{ nom_affiche }}</p>
@@ -385,6 +385,11 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 new ResizeObserver(function(entries){var header=entries[0].target;document.documentElement.style.scrollPaddingTop=header.offsetHeight+parseFloat(getComputedStyle(header).top)+"px";}).observe(document.querySelector(".top"));
 (function(){
   var section=document.getElementById("membres"),list=document.getElementById("polas"),score=document.getElementById("score");
+  [].slice.call(list.children).sort(function(a,b){
+    var p=a.getAttribute("data-prenom").localeCompare(b.getAttribute("data-prenom"),"fr");
+    if(p!==0)return p;
+    return a.getAttribute("data-initiale").localeCompare(b.getAttribute("data-initiale"),"fr");
+  }).forEach(function(item){list.appendChild(item);});
   var hiddenLabel={% include json.html valeur=membres.jeu_cache %},items=[].slice.call(list.children),cards=[].slice.call(list.querySelectorAll("li:not(.sans) .pola"));
   var button=document.createElement("button");button.type="button";button.className="jouer";button.textContent={% include json.html valeur=membres.jeu %};
   function updateScore(){score.textContent=list.querySelectorAll('[aria-pressed="true"]').length+" / "+cards.length;}
