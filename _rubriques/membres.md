@@ -113,6 +113,9 @@ membres:
   - prenom: Irène
     initiale: O
     photo: photos/membres/irene-or.jpg
+  - prenom: Irène
+    initiale: K
+    photo: ./photos/membres/ireneK.jpeg
   - prenom: Isabelle
     initiale: F
     photo: photos/membres/isabelle-fi.jpg
@@ -159,11 +162,12 @@ membres:
     initiale: L
   - prenom: Laura
     initiale: J
-  - prenom: Léa
-    initiale: D
   - prenom: Lionel
     initiale: C
     photo: photos/membres/lionel-ct.jpg
+  - prenom: Léa
+    initiale: D
+    photo: ./photos/membres/lea.jpg
   - prenom: Loïc
     initiale: L
     photo: photos/membres/loic-lc.jpg
@@ -249,6 +253,9 @@ membres:
   - prenom: Valérie
     initiale: B
     photo: photos/membres/valerie-bi.jpg
+  - prenom: Virginie
+    initiale: L
+    photo: ./photos/membres/virginie.jpg
   - prenom: Wannes
     initiale: V
   - prenom: Xavier
@@ -260,11 +267,6 @@ membres:
   - prenom: Romain
     initiale: G
     photo: ./photos/membres/romain-ga.jpeg
-  - prenom: Irène
-    initiale: K
-  - prenom: Virginie
-    initiale: L
-    photo: ./photos/membres/virginie.jpg
 ---
 
 Les membres du club cette saison.
