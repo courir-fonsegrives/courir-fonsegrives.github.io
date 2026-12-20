@@ -259,6 +259,8 @@ membres:
     photo: photos/membres/yann-dt.jpg
   - prenom: Bob
     initiale: L
+  - prenom: Polobilou
+    initiale: P
 ---
 
 Les membres du club cette saison.
