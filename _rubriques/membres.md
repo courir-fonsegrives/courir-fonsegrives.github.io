@@ -257,6 +257,8 @@ membres:
   - prenom: Yann
     initiale: D
     photo: photos/membres/yann-dt.jpg
+  - prenom: Bob
+    initiale: L
 ---
 
 Les membres du club cette saison.
