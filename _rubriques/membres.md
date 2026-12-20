@@ -85,7 +85,7 @@ membres:
     photo: photos/membres/flora-nn.jpg
   - prenom: Florence
     initiale: S
-    photo: photos/membres/florence-sl.jpg
+    photo: ./photos/membres/florence-sl.jpg
   - prenom: Florent
     initiale: J
   - prenom: Florian
@@ -220,6 +220,9 @@ membres:
   - prenom: Romain
     initiale: D
     photo: photos/membres/romain-dz.jpg
+  - prenom: Romain
+    initiale: G
+    photo: ./photos/membres/romain-ga.jpeg
   - prenom: Sacha
     initiale: F
     photo: photos/membres/sacha-fr.jpg
@@ -264,9 +267,6 @@ membres:
   - prenom: Yann
     initiale: D
     photo: photos/membres/yann-dt.jpg
-  - prenom: Romain
-    initiale: G
-    photo: ./photos/membres/romain-ga.jpeg
 ---
 
 Les membres du club cette saison.
