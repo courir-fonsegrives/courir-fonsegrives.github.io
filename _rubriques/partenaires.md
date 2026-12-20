@@ -13,6 +13,9 @@ partenaires:
         lien: https://www.facebook.com/Crystal.Cyan.Creation
       - nom: Telegram
         lien: https://t.me/Crystal_Cyan_Creation
+  - nom: Moncu
+    logo: ./photos/partenaires/r-running.png
+    texte: C'est mon cul
 ---
 
 Ils soutiennent le club : merci à eux !
