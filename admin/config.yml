@@ -154,3 +154,63 @@ collections:
               - { name: libelle, label: "Libellé", widget: string, required: true }
               - { name: prix, label: "Prix", widget: string, required: true }
           - { name: body, label: "Texte de l'adhésion", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: bureau
+        label: "Bureau"
+        file: "_rubriques/bureau.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - { name: email, label: "Email de contact", widget: string, required: true }
+          - { name: strava, label: "Club Strava", widget: string, required: false, hint: "Adresse http(s) complète du club Strava, facultatif." }
+          - name: membres
+            label: "Membres du bureau"
+            label_singular: "Membre"
+            widget: list
+            required: true
+            summary: "{{fields.nom}}"
+            fields:
+              - { name: nom, label: "Nom complet", widget: string, required: true }
+              - name: photo
+                label: "Photo"
+                widget: image
+                required: false
+                choose_url: false
+                media_folder: /photos/bureau
+                public_folder: ./photos/bureau
+              - { name: role, label: "Rôle", widget: string, required: true }
+              - { name: telephone, label: "Téléphone", widget: string, required: false }
+          - { name: body, label: "Texte du bureau", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: partenaires
+        label: "Partenaires"
+        file: "_rubriques/partenaires.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - name: partenaires
+            label: "Partenaires"
+            label_singular: "Partenaire"
+            widget: list
+            required: true
+            summary: "{{fields.nom}}"
+            fields:
+              - { name: nom, label: "Nom", widget: string, required: true }
+              - name: logo
+                label: "Logo"
+                widget: image
+                required: true
+                choose_url: false
+                media_folder: /photos/partenaires
+                public_folder: ./photos/partenaires
+                hint: "Déposer dans photos/partenaires/, sans dimensions dans le fichier."
+              - { name: texte, label: "Description", widget: text, required: true }
+              - { name: site, label: "Site", widget: string, required: false, hint: "Adresse http(s) complète, facultatif." }
+              - name: reseaux
+                label: "Réseaux sociaux"
+                label_singular: "Réseau"
+                widget: list
+                required: false
+                summary: "{{fields.nom}}"
+                fields:
+                  - { name: nom, label: "Nom du réseau", widget: string, required: true }
+                  - { name: lien, label: "Lien", widget: string, required: true, hint: "Adresse http(s) complète." }
+          - { name: body, label: "Texte des partenaires", widget: markdown, required: false, modes: [raw, rich_text] }
