@@ -54,7 +54,7 @@ Mode d'emploi :
 6. Dans la PR, attendez les contrôles verts et ouvrez l'aperçu ajouté dans les commentaires. Vérifiez le rendu sur mobile et ordinateur portable.
 7. Un mainteneur relit puis fusionne la PR sur GitHub. Ne fusionnez pas vous-même.
 
-Les boutons de publication sont masqués dans Sveltia (`publish: false`, `direct_publish: false`), y compris sur une preview. **Masquer ces boutons ne remplace ni la protection de `main` ni une relecture humaine** — alors que `main` n'est actuellement **pas protégée** (voir la checklist ci-dessous).
+Les boutons de publication sont masqués dans Sveltia (`publish: false`, `direct_publish: false`), y compris sur une preview. **Masquer ces boutons ne remplace ni la protection de `main` ni une relecture humaine** — `main` est protégée par le ruleset `protect-main` (PR obligatoire, 1 review, squash uniquement) ; ces masquages s'y ajoutent sans s'y substituer.
 
 Limites : images limitées à 2 Mio et aux dossiers `photos/`, médiathèque autonome en lecture seule, aucun accès aux workflows GitHub. Seules les rubriques déclarées dans `admin/config.yml` sont éditables via Sveltia.
 
@@ -67,7 +67,7 @@ Limites : images limitées à 2 Mio et aux dossiers `photos/`, médiathèque aut
 - [x] Création automatique d'une PR par Sveltia, sans commit direct sur `main` (constaté : PR #40/#41 sur branches `cms/pilot_content/...`, `main` intact ; PR de test fermées depuis).
 - [ ] Ajout et remplacement d'une image à distance.
 - [ ] Absence de publication depuis l'admin d'une preview (boutons masqués à vérifier visuellement).
-- [ ] Protection de `main` et relecture humaine — **constatée absente** (API : « Branch not protected ») : à activer en priorité.
+- [x] Protection de `main` et relecture humaine — **en place** (ruleset `protect-main` : PR obligatoire, 1 review approbatrice, approbation du dernier push, squash uniquement) ; constat du 2026-12-19.
 - [x] Diff d'une PR de contenu limité à sa rubrique (`#40` → `accueil.md` seul, `#41` → `balade.md` seul) ; volet « médias attendus » non testé (aucune image ajoutée).
 - [ ] Premier enregistrement PAT sur chaque rubrique couverte par l'extension (présentation, mentions légales, semaine, adhésion, bureau, partenaires, membres) : champs chargés, PR créée, diff limité à la rubrique et à ses médias.
 
@@ -142,7 +142,7 @@ ruby scripts/valider_contenus.rb
 - **OAuth désactivé volontairement** (`backend.auth_methods: [token]`) : aucun Worker Cloudflare n'est nécessaire ni souhaité, ni GitHub App OAuth. L'accès se fait uniquement par PAT *fine-grained* limité à ce dépôt (Contents + Pull requests en lecture/écriture), via le bouton « Sign In with Token ». Ne réintroduisez pas `base_url` ni `auth_methods: [oauth]` sans décision inverse.
 - Les chemins `./photos` des champs image sont intentionnels : relatifs, ils fonctionnent sur le domaine principal et dans les previews en sous-dossier. Ne les remplacez pas par `/photos` — chemin absolu, refusé par `scripts/valider_contenus.rb` — sans tester les deux rendus.
 - `publish: false` et `direct_publish: false` retirent les commandes de publication de l'interface ; ce ne sont **pas** des protections GitHub. `main` doit refuser les pushes directs et exiger les contrôles ainsi qu'une relecture humaine. La médiathèque autonome (`asset_library.readonly: true`) est en lecture seule ; une image jointe à une rubrique via son champ suit la PR de cette rubrique.
-- **`main` n'est pas protégée** (constat API au 2026-12-19 : « Branch not protected ») : activez une règle de protection (PR obligatoire, approbation, checks requis, pushes directs bloqués) — les boutons masqués dans Sveltia ne suffisent pas.
+- **`main` est protégée** par le ruleset `protect-main` (actif depuis le 2026-11-29) : PR obligatoire, 1 review approbatrice, approbation du dernier push, merges squash uniquement, historique linéaire, pas de force-push ni de suppression sur `main`. Les boutons masqués dans Sveltia ne s'y substituent pas. Note : l'API « branch protection » classique ne voit pas les rulesets (réponse 404 trompeuse).
 
 <details>
 <summary><strong>Voir le site en local avec Docker ou Podman</strong></summary>
