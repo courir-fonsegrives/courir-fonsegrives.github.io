@@ -17,6 +17,14 @@ publish_mode:
   direct_publish: false
   allow_incomplete_drafts: false
 
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    quote: none
+    indent_size: 2
+    indent_sequences: true
+    block_quote: true
+
 media_folder: /photos
 public_folder: /photos
 

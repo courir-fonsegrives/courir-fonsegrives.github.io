@@ -1,9 +1,9 @@
 ---
-titre: "Nos partenaires"
+titre: Nos partenaires
 partenaires:
-  - nom: "Crystal Cyan Création"
-    logo: "photos/partenaires/crystal-cyan-creation.jpg"
-    texte: "Créatrice de costumes et de fursuits."
+  - nom: Crystal Cyan Création
+    logo: photos/partenaires/crystal-cyan-creation.jpg
+    texte: Créatrice de costumes et de fursuits.
     reseaux:
       - nom: Instagram
         lien: https://www.instagram.com/crystal_cyan_creation/
@@ -14,4 +14,5 @@ partenaires:
       - nom: Telegram
         lien: https://t.me/Crystal_Cyan_Creation
 ---
+
 Ils soutiennent le club : merci à eux !
