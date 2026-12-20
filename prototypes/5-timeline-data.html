@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 5 · Timeline _data — Courir Fonsegrives</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+/* Prototype 5: fichier de données _data/actualites.yml édité via Sveltia
+   (file collection, top-level list). Rendu en timeline verticale chronologique.
+   Visuellement distinct : un fil continu avec pastilles, pas des cartes ni des lignes. */
+
+.timeline{list-style:none;padding:0;position:relative;max-width:42rem}
+.timeline::before{content:"";position:absolute;left:.6rem;top:.5rem;bottom:.5rem;width:2px;background:var(--line-w)}
+.timeline li{position:relative;padding:0 0 2.5rem 2.5rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:0;top:.35rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.timeline li.past::before{background:var(--soft);box-shadow:0 0 0 2px var(--soft)}
+.timeline time{display:block;font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}
+.timeline h3{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:.95;margin-bottom:.4rem}
+.timeline p{font-size:.95rem;line-height:1.5;max-width:33em}
+.timeline .tag{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border:1px solid var(--line-w);border-radius:2rem;color:var(--blue);margin-top:.4rem}
+.timeline .past h3,.timeline .past p{opacity:.55}
+</style>
+</head>
+<body>
+<p class="lab-note"><strong>Prototype 5 · Timeline <code>_data</code></strong> — Un fichier <code>_data/actualites.yml</code> (liste YAML) édité via Sveltia en <em>file collection</em>. Rendu en timeline verticale : le fil chronologique se lit d'un coup d'œil, les actus passées sont estompées. Visuellement et structurellement différent de tout le reste.</p>
+<nav class="lab-nav" aria-label="Prototypes">
+  <a href="1-posts.html">1 · Blog _posts</a>
+  <a href="2-rubrique-liste.html">2 · Liste en rubrique</a>
+  <a href="3-banniere.html">3 · Bannière unique</a>
+  <a href="4-page-dediee.html">4 · Page dédiée</a>
+  <a href="5-timeline-data.html" aria-current="true">5 · Timeline _data</a>
+  <a href="index.html">← Sommaire</a>
+</nav>
+
+<section class="w" id="actualites"><div class="in">
+  <h2>Le fil du club</h2>
+  <ol class="timeline">
+
+    <li>
+      <time datetime="2026-06-14">14 juin 2026</time>
+      <h3>Balade de la Saune — 12<sup>e</sup> édition</h3>
+      <p>Parcours de 8 et 16 km au départ de la salle Patrick Pépi. Inscriptions jusqu'au 7 juin.</p>
+      <span class="tag">Événement</span>
+    </li>
+
+    <li>
+      <time datetime="2026-03-15">15 mars 2026</time>
+      <h3>Ouverture des inscriptions à la Balade</h3>
+      <p>Les inscriptions en ligne sont ouvertes pour la 12<sup>e</sup> édition de la Balade de la Saune.</p>
+      <span class="tag">Événement</span>
+    </li>
+
+    <li>
+      <time datetime="2026-02-10">10 février 2026</time>
+      <h3>Sortie trail : départ avancé à 8 h 30</h3>
+      <p>À partir de mars, la sortie du dimanche matin avance d'un quart d'heure.</p>
+      <span class="tag">Entraînement</span>
+    </li>
+
+    <li class="past">
+      <time datetime="2025-09-06">6 septembre 2025</time>
+      <h3>Forum des associations</h3>
+      <p>Retour en images sur notre stand au forum de la rentrée.</p>
+      <span class="tag">Vie du club</span>
+    </li>
+
+    <li class="past">
+      <time datetime="2025-06-15">15 juin 2025</time>
+      <h3>Balade de la Saune 2025</h3>
+      <p>230 participants, un soleil radieux et une ambiance formidable. Merci à tous les bénévoles.</p>
+      <span class="tag">Événement</span>
+    </li>
+
+  </ol>
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>Ce que ça implique</h2>
+  <div class="txt">
+    <p><strong>Côté Jekyll :</strong> un fichier <code>_data/actualites.yml</code> (liste d'items avec date, titre, texte, tag). Dans <code>index.html</code>, une boucle <code>for item in site.data.actualites</code>. Un filtre Liquid compare la date du jour pour estomper les actus passées.</p>
+    <p><strong>Côté Sveltia :</strong> une <em>file collection</em> pointant sur <code>_data/actualites.yml</code> avec un champ <code>list</code> en racine (<code>root: true</code>). L'ordre du fichier = l'ordre d'affichage.</p>
+    <p><strong>Côté design :</strong> la timeline donne une sensation de « fil de la vie du club ». Les pastilles pleines = à venir, estompées = passé. Très scannable.</p>
+    <p><strong>Limite :</strong> pas d'URL par actu, pas de RSS. Le fichier YAML unique peut devenir long si beaucoup dactus s'accumulent (mais pour un club, ça prend des années).</p>
+  </div>
+</div></section>
+
+</body>
+</html>

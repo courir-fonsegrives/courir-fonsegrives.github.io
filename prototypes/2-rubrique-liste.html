@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 2 · Liste en rubrique — Courir Fonsegrives</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+/* Prototype 2: une nouvelle rubrique _rubriques/actualites.md avec un champ liste.
+   Même pattern que semaine.sorties ou adhesion.tarifs. Zéro nouveau concept Jekyll. */
+
+.news-list{list-style:none;padding:0;border-top:3px solid var(--blue)}
+.news-list li{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:.25rem 3rem;align-items:baseline;padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--line-w)}
+.news-list time{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3vw,2.4rem);line-height:.9;color:var(--blue);text-transform:uppercase;white-space:nowrap}
+.news-list h3{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:.95;margin-bottom:.25rem}
+.news-list p{font-size:.95rem;line-height:1.5;max-width:33em}
+.news-list .tag{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border:1px solid var(--line-w);border-radius:2rem;color:var(--blue);margin-top:.4rem}
+@media(max-width:40rem){
+  .news-list li{grid-template-columns:1fr;gap:.25rem}
+}
+</style>
+</head>
+<body>
+<p class="lab-note"><strong>Prototype 2 · Liste en rubrique</strong> — Une dixième rubrique <code>_rubriques/actualites.md</code> avec un champ liste (comme <code>semaine.sorties</code>). Chaque actu : date, titre, texte, lien facultatif. Sveltia l'édite comme les autres rubriques. Aucun nouveau concept Jekyll, le validateur s'étende pareil.</p>
+<nav class="lab-nav" aria-label="Prototypes">
+  <a href="1-posts.html">1 · Blog _posts</a>
+  <a href="2-rubrique-liste.html" aria-current="true">2 · Liste en rubrique</a>
+  <a href="3-banniere.html">3 · Bannière unique</a>
+  <a href="4-page-dediee.html">4 · Page dédiée</a>
+  <a href="5-timeline-data.html">5 · Timeline _data</a>
+  <a href="index.html">← Sommaire</a>
+</nav>
+
+<section class="w" id="actualites"><div class="in">
+  <h2>Actualités</h2>
+  <ul class="news-list">
+    <li>
+      <time datetime="2026-03-15">15 mars</time>
+      <div>
+        <h3>Balade de la Saune 2026 : inscriptions ouvertes</h3>
+        <p>La 12<sup>e</sup> édition aura lieu le dimanche 14 juin. Parcours de 8 et 16 km au départ de la salle Patrick Pépi. <a href="#">Inscriptions en ligne</a> jusqu'au 7 juin.</p>
+        <span class="tag">Événement</span>
+      </div>
+    </li>
+    <li>
+      <time datetime="2026-02-28">28 fév.</time>
+      <div>
+        <h3>Forum des associations : venez nous rencontrer</h3>
+        <p>Le club tiendra un stand le samedi 5 septembre. Venez discuter avec le bureau et découvrir les sorties de la semaine.</p>
+        <span class="tag">Vie du club</span>
+      </div>
+    </li>
+    <li>
+      <time datetime="2026-02-10">10 fév.</time>
+      <div>
+        <h3>Sortie trail du dimanche : départ avancé à 8 h 30</h3>
+        <p>À partir de mars, la sortie du dimanche matin avance d'un quart d'heure. Rendez-vous toujours devant la salle Patrick Pépi.</p>
+        <span class="tag">Entraînement</span>
+      </div>
+    </li>
+  </ul>
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>Ce que ça implique</h2>
+  <div class="txt">
+    <p><strong>Côté Jekyll :</strong> un fichier <code>_rubriques/actualites.md</code> de plus, une section <code>&lt;section&gt;</code> de plus dans <code>index.html</code>, une ligne dans le <code>nav</code>. Rien d'autre.</p>
+    <p><strong>Côté Sveltia :</strong> une entrée <code>files</code> de plus dans <code>admin/config.yml</code>, avec un widget <code>list</code> (date, titre, texte, lien). Le même éditeur que pour les sorties de la semaine.</p>
+    <p><strong>Côté validateur :</strong> ajouter <code>"actualites" =&gt; %w[titre actualites]</code> dans <code>REQUIRED_FIELDS</code> et une règle de liste. Quelques lignes Ruby.</p>
+    <p><strong>Limite :</strong> tout vit sur la page unique. Pas d'URL par actu, pas de RSS. Pour un club qui publie 2–3 actus par an, c'est largement suffisant.</p>
+  </div>
+</div></section>
+
+</body>
+</html>

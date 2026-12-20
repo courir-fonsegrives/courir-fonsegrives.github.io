@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 3 · Bannière unique — Courir Fonsegrives</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+/* Prototype 3: une seule actu mise en avant, sous forme de bandeau.
+   "One action per screen" — impeccable.style. Une rubrique actualite.md
+   avec des champs simples. Pas d'historique, pas de liste. */
+
+.anounce{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(1rem,3vw,2.5rem);align-items:center}
+.anounce .date{font-family:var(--display);font-weight:700;font-size:clamp(3rem,7vw,5.5rem);line-height:.85;color:var(--navy);text-align:center;white-space:nowrap}
+.anounce .date small{display:block;font-size:.35em;letter-spacing:.1em}
+.anounce h2{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:.5rem}
+.anounce p{max-width:33em;font-size:1rem;line-height:1.5}
+.anounce .btn{white-space:nowrap}
+@media(max-width:48rem){
+  .anounce{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .anounce .date{font-size:3rem}
+}
+.anounce .close{background:none;border:none;color:var(--navy);font-size:1.5rem;cursor:pointer;padding:.5rem;line-height:1;opacity:.6;align-self:start}
+.anounce .close:hover{opacity:1}
+</style>
+</head>
+<body>
+<p class="lab-note"><strong>Prototype 3 · Bannière unique</strong> — Une seule actu à la fois, mise en avant dans un bandeau jaune bien visible en haut de page. Philosophie « one action per screen » d'impeccable.style. Une rubrique <code>actualite.md</code> avec 4 champs. Pas d'historique : on remplace l'actu précédente. Ideal pour « une course est prévue ».</p>
+<nav class="lab-nav" aria-label="Prototypes">
+  <a href="1-posts.html">1 · Blog _posts</a>
+  <a href="2-rubrique-liste.html">2 · Liste en rubrique</a>
+  <a href="3-banniere.html" aria-current="true">3 · Bannière unique</a>
+  <a href="4-page-dediee.html">4 · Page dédiée</a>
+  <a href="5-timeline-data.html">5 · Timeline _data</a>
+  <a href="index.html">← Sommaire</a>
+</nav>
+
+<!-- Le bandeau s'insère entre le header et le hero, ou entre le hero et la première section -->
+<aside class="y" aria-label="À la une"><div class="in anounce">
+  <p class="date"><small>Dimanche</small>14<small>juin 2026</small></p>
+  <div>
+    <h2>Balade de la Saune 2026</h2>
+    <p>Les inscriptions sont ouvertes pour la 12<sup>e</sup> édition. Parcours de 8 et 16 km au départ de la salle Patrick Pépi. Clôture des inscriptions le 7 juin.</p>
+  </div>
+  <a class="btn" href="#">S'inscrire</a>
+</div></aside>
+
+<!-- Reste de la page d'accueil (extrait) -->
+<section class="w about" id="presentation"><div class="in">
+  <h2>Le club</h2>
+  <div class="txt"><p>Courir Fonsegrives est le club de course à pied de Quint-Fonsegrives. Deux sorties proposées chaque semaine, au départ de la salle Patrick Pépi.</p></div>
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>Ce que ça implique</h2>
+  <div class="txt">
+    <p><strong>Côté Jekyll :</strong> un fichier <code>_rubriques/actualite.md</code> (date, titre, texte, bouton, lien), un <code>&lt;aside&gt;</code> dans <code>index.html</code>. Si la date est vide ou dépassée, le bandeau ne s'affiche pas (test Liquid simple).</p>
+    <p><strong>Côté Sveltia :</strong> une entrée <code>files</code> avec 5 champs. Le rédacteur remplit ou vide la date pour afficher/masquer le bandeau.</p>
+    <p><strong>Côté design :</strong> le bandeau jaune attire l'œil sans casser le rythme de la page. Il disparait de lui-même quand la date est passée.</p>
+    <p><strong>Limite :</strong> une seule actu visible. Pas d'historique. Il faut penser à archiver manuellement si on veut garder une trace.</p>
+  </div>
+</div></section>
+
+</body>
+</html>

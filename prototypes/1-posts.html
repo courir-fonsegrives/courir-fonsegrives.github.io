@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 1 · Blog _posts — Courir Fonsegrives</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+/* Prototype 1: Jekyll _posts — idiomatic blog collection.
+   Each news item is a dated Markdown file in _posts/.
+   Rendered here as cards on the single page + link to individual post pages. */
+
+.post-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:2rem}
+.post-card{display:flex;flex-direction:column;border-top:3px solid var(--blue);padding-top:1rem;gap:.75rem}
+.post-card time{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.post-card h3{font-size:clamp(1.8rem,3vw,2.4rem);line-height:.95}
+.post-card h3 a{text-decoration:none}
+.post-card h3 a:hover{text-decoration:underline}
+.post-card p{font-size:.95rem;line-height:1.5}
+.post-card .more{font-weight:600;font-size:.9rem;margin-top:auto}
+.post-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border:1px solid var(--line);border-radius:2rem;color:var(--blue)}
+.w .tag{border-color:var(--line-w)}
+</style>
+</head>
+<body>
+<p class="lab-note"><strong>Prototype 1 · Blog <code>_posts</code></strong> — Approche idiomatique Jekyll. Chaque actualité est un fichier Markdown daté dans <code>_posts/</code>. Sveltia crée les fichiers avec le slug <code>{{date}}-{{slug}}</code>. Les actus ont leurs propres URL, un flux RSS gratuit, et s'affichent en cartes sur la page d'accueil.</p>
+<nav class="lab-nav" aria-label="Prototypes">
+  <a href="1-posts.html" aria-current="true">1 · Blog _posts</a>
+  <a href="2-rubrique-liste.html">2 · Liste en rubrique</a>
+  <a href="3-banniere.html">3 · Bannière unique</a>
+  <a href="4-page-dediee.html">4 · Page dédiée</a>
+  <a href="5-timeline-data.html">5 · Timeline _data</a>
+  <a href="index.html">← Sommaire</a>
+</nav>
+
+<section class="w" id="actualites"><div class="in">
+  <h2>Actualités</h2>
+  <ul class="post-grid">
+
+    <li class="post-card">
+      <img src="https://placehold.co/640x360/0079ba/fff?text=Balade+2026" alt="" loading="lazy">
+      <time datetime="2026-03-15">15 mars 2026</time>
+      <h3><a href="#">Balade de la Saune 2026 : les inscriptions sont ouvertes</a></h3>
+      <p>La 12<sup>e</sup> édition aura lieu le dimanche 14 juin. Parcours de 8 et 16 km au départ de la salle Patrick Pépi. Inscriptions en ligne ouvertes jusqu'au 7 juin.</p>
+      <span class="tag">Événement</span>
+      <a class="more" href="#">Lire la suite →</a>
+    </li>
+
+    <li class="post-card">
+      <time datetime="2026-02-28">28 février 2026</time>
+      <h3><a href="#">Forum des associations : venez nous rencontrer</a></h3>
+      <p>Le club tiendra un stand au forum des associations de Quint-Fonsegrives le samedi 5 septembre. Venez discuter avec les membres du bureau et découvrir les sorties de la semaine.</p>
+      <span class="tag">Vie du club</span>
+      <a class="more" href="#">Lire la suite →</a>
+    </li>
+
+    <li class="post-card">
+      <img src="https://placehold.co/640x360/ffd400/00324e?text=Trail" alt="" loading="lazy">
+      <time datetime="2026-02-10">10 février 2026</time>
+      <h3><a href="#">Sortie trail du dimanche : nouveau départ à 8 h 30</a></h3>
+      <p>À partir du mois de mars, la sortie du dimanche matin avance d'un quart d'heure pour profiter de la fraîcheur. Rendez-vous toujours devant la salle Patrick Pépi.</p>
+      <span class="tag">Entraînement</span>
+      <a class="more" href="#">Lire la suite →</a>
+    </li>
+
+  </ul>
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>Ce que ça implique</h2>
+  <div class="txt">
+    <p><strong>Côté Jekyll :</strong> dossier <code>_posts/</code>, fichiers <code>AAAA-MM-JJ-titre.md</code>, layout <code>post</code>, page d'index des actus. Le flux RSS est généré automatiquement par <code>jekyll-feed</code> (déjà inclus dans github-pages).</p>
+    <p><strong>Côté Sveltia :</strong> une collection <code>folder</code> sur <code>_posts</code> avec <code>slug: "{{date | date('YYYY-MM-DD')}}-{{slug}}"</code> et <code>create: true</code>. Les rédacteurs créent une actu depuis l'admin, elle part en PR comme les rubriques.</p>
+    <p><strong>Côté design :</strong> les actus vivent sur des pages séparées. La page d'accueil n'en montre que les 3 plus récentes.</p>
+  </div>
+</div></section>
+
+</body>
+</html>

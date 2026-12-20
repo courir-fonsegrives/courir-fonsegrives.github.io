@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 4 · Page dédiée /actualites/ — Courir Fonsegrives</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+/* Prototype 4: une collection Jekyll avec output: true.
+   Chaque actu a sa propre URL (/actualites/titre/).
+   La page d'accueil montre un aperçu, la page /actualites/ liste tout. */
+
+.teaser{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line-w)}
+.teaser time{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--blue);white-space:nowrap;text-transform:uppercase}
+.teaser h3{font-size:clamp(1.6rem,2.6vw,2.1rem);flex:1;min-width:min(100%,16rem)}
+.teaser h3 a{text-decoration:none}
+.teaser h3 a:hover{text-decoration:underline}
+.teaser .arrow{font-size:1.5rem;color:var(--blue)}
+
+/* Sur la page /actualites/ : liste complète avec extraits */
+.archive-item{padding:2rem 0;border-bottom:1px solid var(--line-w)}
+.archive-item time{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--blue);text-transform:uppercase}
+.archive-item h3{font-size:clamp(2rem,3.6vw,2.75rem);margin:.25rem 0 .75rem}
+.archive-item h3 a{text-decoration:none}
+.archive-item h3 a:hover{text-decoration:underline}
+.archive-item p{max-width:33em;font-size:.95rem}
+.archive-item .tag{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border:1px solid var(--line-w);border-radius:2rem;color:var(--blue);margin-top:.5rem}
+</style>
+</head>
+<body>
+<p class="lab-note"><strong>Prototype 4 · Page dédiée <code>/actualites/</code></strong> — Une collection Jekyll <code>actualites</code> avec <code>output: true</code>. Chaque actu a sa propre URL. La page d'accueil montre les 2–3 dernières en aperçu ; une page <code>/actualites/</code> liste toutes les actus avec extraits. Approach scalable, proche d'un vrai blog sans la complexité des <code>_posts</code>.</p>
+<nav class="lab-nav" aria-label="Prototypes">
+  <a href="1-posts.html">1 · Blog _posts</a>
+  <a href="2-rubrique-liste.html">2 · Liste en rubrique</a>
+  <a href="3-banniere.html">3 · Bannière unique</a>
+  <a href="4-page-dediee.html" aria-current="true">4 · Page dédiée</a>
+  <a href="5-timeline-data.html">5 · Timeline _data</a>
+  <a href="index.html">← Sommaire</a>
+</nav>
+
+<!-- Aperçu sur la page d'accueil -->
+<section class="w" id="actualites"><div class="in">
+  <h2>Actualités</h2>
+
+  <article class="teaser">
+    <time datetime="2026-03-15">15 mars</time>
+    <h3><a href="#">Balade de la Saune 2026 : les inscriptions sont ouvertes</a></h3>
+    <span class="arrow" aria-hidden="true">→</span>
+  </article>
+  <article class="teaser">
+    <time datetime="2026-02-28">28 fév.</time>
+    <h3><a href="#">Forum des associations : venez nous rencontrer</a></h3>
+    <span class="arrow" aria-hidden="true">→</span>
+  </article>
+  <article class="teaser">
+    <time datetime="2026-02-10">10 fév.</time>
+    <h3><a href="#">Sortie trail du dimanche : nouveau départ à 8 h 30</a></h3>
+    <span class="arrow" aria-hidden="true">→</span>
+  </article>
+
+  <p style="margin-top:1.5rem"><a class="btn" href="#">Toutes les actualités</a></p>
+</div></section>
+
+<!-- Ce que donnerait la page /actualites/ -->
+<section class="n"><div class="in">
+  <h2>Toutes les actualités</h2>
+  <p class="lede" style="margin-bottom:2rem;color:var(--soft)">Ceci est un aperçu de la page <code>/actualites/</code> dédiée.</p>
+
+  <article class="archive-item" style="border-color:var(--blue-deep)">
+    <time datetime="2026-03-15" style="color:var(--yellow)">15 mars 2026</time>
+    <h3><a href="#" style="color:#fff">Balade de la Saune 2026 : les inscriptions sont ouvertes</a></h3>
+    <p style="color:var(--soft)">La 12<sup>e</sup> édition aura lieu le dimanche 14 juin. Parcours de 8 et 16 km au départ de la salle Patrick Pépi. Inscriptions en ligne ouvertes jusqu'au 7 juin…</p>
+    <span class="tag" style="color:var(--yellow);border-color:var(--line)">Événement</span>
+  </article>
+  <article class="archive-item" style="border-color:var(--blue-deep)">
+    <time datetime="2026-02-28" style="color:var(--yellow)">28 février 2026</time>
+    <h3><a href="#" style="color:#fff">Forum des associations : venez nous rencontrer</a></h3>
+    <p style="color:var(--soft)">Le club tiendra un stand au forum des associations de Quint-Fonsegrives le samedi 5 septembre…</p>
+    <span class="tag" style="color:var(--yellow);border-color:var(--line)">Vie du club</span>
+  </article>
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>Ce que ça implique</h2>
+  <div class="txt">
+    <p><strong>Côté Jekyll :</strong> collection <code>actualites</code> dans <code>_config.yml</code> avec <code>output: true</code>, dossier <code>_actualites/</code>, un layout <code>actualite.html</code>, une page <code>actualites.html</code> à la racine. Plus de fichiers, plus de complexité.</p>
+    <p><strong>Côté Sveltia :</strong> une collection <code>folder</code> sur <code>_actualites</code> avec <code>create: true</code>. Les rédacteurs créent des actus depuis l'admin.</p>
+    <p><strong>Côté design :</strong> la page d'accueil reste légère (3 teasers), l'archive complète vit sur sa propre URL, partageable.</p>
+    <p><strong>Pour qui :</strong> un club qui publie régulièrement et veut que chaque actu soit partageable par lien direct.</p>
+  </div>
+</div></section>
+
+</body>
+</html>

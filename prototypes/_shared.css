@@ -1,0 +1,62 @@
+/* Design tokens extracted from index.html — shared by all prototypes */
+:root{
+  color-scheme:light;
+  --blue:#0079ba;--blue-deep:#005a8c;--navy:#00324e;--ink:#00679e;--yellow:#ffd400;
+  --soft:#c6e2f2;
+  --line:#7dbadb;--line-w:#b9dcef;
+  --m:clamp(1.25rem,5vw,5rem);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Amatic SC","Arial Narrow",sans-serif;
+  --body:"Work Sans",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:#fff;background:var(--blue);caret-color:var(--yellow);accent-color:var(--yellow)}
+::selection{background:var(--yellow);color:var(--navy)}
+a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,.d{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:clamp(2.75rem,6.4vw,5.5rem);line-height:.92;margin-bottom:1.5rem}
+h3{font-size:clamp(2rem,3.6vw,2.75rem);line-height:.95}
+p,li{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
+.in{max-width:72rem;margin-inline:auto}
+.lede{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.5;max-width:33em}
+.txt{max-width:33em}
+.txt>p+p{margin-top:1rem}
+
+/* Color contexts — same order as index.html */
+.w{background:#fff;color:var(--ink)}
+.w h1,.w h2,.w h3{color:var(--blue)}
+.w :focus-visible{outline-color:var(--navy)}
+.b{background:var(--blue);color:#fff}
+.b h2,.b h3{color:#fff}
+.b :focus-visible{outline-color:var(--yellow)}
+.y{background:var(--yellow);color:var(--navy)}
+.y h2,.y h3{color:var(--navy)}
+.y :focus-visible{outline-color:var(--navy)}
+.n{background:var(--navy);color:#fff}
+.n h2,.n h3{color:#fff}
+.n :focus-visible{outline-color:var(--yellow)}
+
+/* Buttons — same as index.html */
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-family:var(--display);font-weight:700;font-size:1.75rem;line-height:1.05;text-transform:uppercase;letter-spacing:.05em;padding:.7rem 1.25rem .8rem;border-radius:4px;text-decoration:none;transition:background-color .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(2px)}
+.w .btn{background:var(--blue);color:#fff}
+.w .btn:hover{background:var(--navy)}
+.b .btn{background:var(--yellow);color:var(--navy)}
+.b .btn:hover{background:#fff}
+.y .btn{background:var(--navy);color:#fff}
+.y .btn:hover{background:var(--blue)}
+
+/* Prototype lab chrome (not part of the site design) */
+.lab-note{font-family:var(--body);font-size:.8rem;line-height:1.4;max-width:72rem;margin:0 auto;padding:.75rem var(--m);background:var(--navy);color:var(--soft);border-bottom:1px solid var(--blue-deep)}
+.lab-note strong{color:var(--yellow);text-transform:uppercase;letter-spacing:.04em}
+.lab-nav{display:flex;flex-wrap:wrap;gap:.5rem;max-width:72rem;margin:0 auto;padding:.75rem var(--m);background:var(--blue-deep)}
+.lab-nav a{font-size:.8rem;font-weight:600;color:var(--soft);text-decoration:none;padding:.25rem .6rem;border:1px solid var(--line);border-radius:2rem}
+.lab-nav a:hover{color:var(--yellow);border-color:var(--yellow)}
+.lab-nav a[aria-current]{color:var(--navy);background:var(--yellow);border-color:var(--yellow)}

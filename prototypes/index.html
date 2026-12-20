@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 prototypes · Actualités du club — Courir Fonsegrives</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.intro{padding:clamp(3.5rem,8vw,6.5rem) var(--m);background:var(--navy)}
+.intro .in{max-width:72rem;margin-inline:auto}
+.intro h1{font-size:clamp(3rem,8vw,6rem);line-height:.9;color:#fff;margin-bottom:1rem}
+.intro h1 i{font-style:normal;color:var(--yellow)}
+.intro p{color:var(--soft);max-width:33em;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.5}
+
+.proto-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,3vw,2rem);padding:2rem 0;border-bottom:1px solid var(--line-w);align-items:start;text-decoration:none;color:inherit}
+.proto-card:hover h3{text-decoration:underline}
+.proto-card .num{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6vw,5rem);line-height:.85;color:var(--blue);white-space:nowrap}
+.proto-card h3{font-size:clamp(1.8rem,3vw,2.4rem);line-height:.95;margin-bottom:.5rem}
+.proto-card p{font-size:.95rem;line-height:1.5;max-width:40em}
+.proto-card .meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.proto-card .meta span{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border:1px solid var(--line-w);border-radius:2rem;color:var(--blue)}
+
+table{width:100%;border-collapse:collapse;margin-top:2rem;font-size:.9rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line-w);vertical-align:top}
+th{font-family:var(--display);font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--blue);border-bottom:3px solid var(--blue)}
+td:first-child{font-weight:600;white-space:nowrap}
+.check{color:var(--blue);font-weight:700}
+.cross{color:var(--line);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="in">
+    <h1>5 façons d'afficher <i>les actus</i> du club</h1>
+    <p>Cinq prototypes radicalement différents pour montrer les actualités de Courir Fonsegrives — une course prévue, un forum, un changement d'horaire. Chacun repose sur un modèle de contenu, une architecture et une présentation visuelle distincts. Ouvrez chacun, puis choisissez celui à creuser.</p>
+  </div>
+</header>
+
+<nav class="lab-nav" aria-label="Prototypes">
+  <a href="1-posts.html">1 · Blog _posts</a>
+  <a href="2-rubrique-liste.html">2 · Liste en rubrique</a>
+  <a href="3-banniere.html">3 · Bannière unique</a>
+  <a href="4-page-dediee.html">4 · Page dédiée</a>
+  <a href="5-timeline-data.html">5 · Timeline _data</a>
+</nav>
+
+<section class="w"><div class="in">
+
+  <a class="proto-card" href="1-posts.html">
+    <span class="num">01</span>
+    <div>
+      <h3>Blog <code>_posts</code> — l'idiomatique Jekyll</h3>
+      <p>Chaque actu est un fichier Markdown daté dans <code>_posts/</code>, avec sa propre URL et son layout. Flux RSS gratuit via <code>jekyll-feed</code>. Sveltia gère la collection <code>folder</code> avec slug daté. C'est la voix « blog » classique de Jekyll, la plus documentée et la plus pérenne.</p>
+      <div class="meta"><span>Pages séparées</span><span>RSS inclus</span><span>Plus de fichiers</span><span>Courbe d'apprentissage</span></div>
+    </div>
+  </a>
+
+  <a class="proto-card" href="2-rubrique-liste.html">
+    <span class="num">02</span>
+    <div>
+      <h3>Liste en rubrique — le pattern maison</h3>
+      <p>Un dixième fichier <code>_rubriques/actualites.md</code> avec un champ liste, comme <code>semaine.sorties</code> ou <code>adhesion.tarifs</code>. Zéro nouveau concept : même CMS, même validateur, même section <code>index.html</code>. Le chemin le plus court, aligné sur l'existant.</p>
+      <div class="meta"><span>Page unique</span><span>Pattern existant</span><span>Simple</span><span>Pas d'URL par actu</span></div>
+    </div>
+  </a>
+
+  <a class="proto-card" href="3-banniere.html">
+    <span class="num">03</span>
+    <div>
+      <h3>Bannière unique — « one action per screen »</h3>
+      <p>Une seule actu à la fois, dans un bandeau jaune bien visible. Philosophie impeccable.style : une action par écran, le visiteur voit l'essentiel immédiatement. Une rubrique <code>actualite.md</code> à 5 champs ; le bandeau disparaît quand la date est passée.</p>
+      <div class="meta"><span>Une actu à la une</span><span>Très visible</span><span>Auto-expiré</span><span>Pas d'historique</span></div>
+    </div>
+  </a>
+
+  <a class="proto-card" href="4-page-dediee.html">
+    <span class="num">04</span>
+    <div>
+      <h3>Page dédiée <code>/actualites/</code> — l'archive partageable</h3>
+      <p>Une collection Jekyll avec <code>output: true</code> : chaque actu a sa propre URL. La page d'accueil n'en montre que 3 en aperçu ; une page <code>/actualites/</code> liste tout. Un bon équilibre entre la simplicité du site vitrine et les besoins d'un club qui publie régulièrement.</p>
+      <div class="meta"><span>URL par actu</span><span>Page d'archive</span><span>Partageable</span><span>Plus de structure</span></div>
+    </div>
+  </a>
+
+  <a class="proto-card" href="5-timeline-data.html">
+    <span class="num">05</span>
+    <div>
+      <h3>Timeline <code>_data</code> — le fil chronologique</h3>
+      <p>Un fichier <code>_data/actualites.yml</code> édité via Sveltia en <em>file collection</em>. Rendu en timeline verticale : les actus à venir en pastilles pleines, les passées estompées. Visuellement unique, très scannable, raconte la vie du club dans le temps.</p>
+      <div class="meta"><span>Fichier de données</span><span>Timeline visuelle</span><span>Passé estompé</span><span>Pas d'URL par actu</span></div>
+    </div>
+  </a>
+
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>Tableau comparatif</h2>
+  <table>
+    <thead><tr><th>Critère</th><th>1 · _posts</th><th>2 · Rubrique</th><th>3 · Bannière</th><th>4 · Page dédiée</th><th>5 · Timeline</th></tr></thead>
+    <tbody>
+      <tr><td>URL par actu</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="cross">—</td></tr>
+      <tr><td>Flux RSS</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
+      <tr><td>Historique</td><td class="check">✓</td><td class="check">✓</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Nouveau concept Jekyll</td><td class="cross">Posts + layout</td><td class="check">Aucun</td><td class="check">Aucun</td><td class="cross">Collection output</td><td class="cross">Data file</td></tr>
+      <tr><td>Complexité Sveltia</td><td>Moyenne</td><td class="check">Faible</td><td class="check">Faible</td><td>Moyenne</td><td>Moyenne</td></tr>
+      <tr><td>Impact sur index.html</td><td>Moyen</td><td class="check">Faible</td><td class="check">Faible</td><td>Moyen</td><td class="check">Faible</td></tr>
+      <tr><td>Idéal si…</td><td>Blog régulier</td><td>2–3 actus/an</td><td>1 actu importante</td><td>Actus partageables</td><td>Storytelling temporel</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="y"><div class="in">
+  <h2>Principes impeccable.style appliqués</h2>
+  <div class="txt">
+    <p>Tous les prototypes héritent du système de design existant (mêmes couleurs, mêmes fontes, mêmes contextes <code>.w .b .y .n</code>, mêmes boutons). Aucune nouveau pattern visuel gratuit : chaque prototype réutilise la langue du site.</p>
+    <p>La question directrice d'impeccable.style — <em>« What did the visitor come to do? »</em> — distingue les approches : le prototype 3 est en mode <strong>Persuade</strong> (une action claire), les prototypes 2 et 5 en mode <strong>Read</strong> (structure lisible), les prototypes 1 et 4 en mode <strong>Explore</strong> (navigation entre pages).</p>
+  </div>
+</div></section>
+
+</body>
+</html>
