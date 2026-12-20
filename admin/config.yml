@@ -117,3 +117,40 @@ collections:
               - { name: adresse, label: "Adresse", widget: string, required: true }
               - { name: site, label: "Site", widget: string, required: true, hint: "Adresse http(s) complète (ex. https://github.com)." }
           - { name: body, label: "Texte des mentions", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: semaine
+        label: "Semaine"
+        file: "_rubriques/semaine.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - name: sorties
+            label: "Sorties"
+            label_singular: "Sortie"
+            widget: list
+            required: true
+            summary: "{{fields.jour}}"
+            fields:
+              - { name: jour, label: "Jour et heure", widget: string, required: true }
+              - name: texte
+                label: "Description"
+                widget: markdown
+                required: true
+                modes: [raw, rich_text]
+                hint: "Liens au format [texte](https://…) — rendu en Markdown sur le site."
+          - { name: body, label: "Texte de la semaine", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: adhesion
+        label: "Adhésion"
+        file: "_rubriques/adhesion.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - name: tarifs
+            label: "Tarifs"
+            label_singular: "Tarif"
+            widget: list
+            required: true
+            summary: "{{fields.libelle}}"
+            fields:
+              - { name: libelle, label: "Libellé", widget: string, required: true }
+              - { name: prix, label: "Prix", widget: string, required: true }
+          - { name: body, label: "Texte de l'adhésion", widget: markdown, required: false, modes: [raw, rich_text] }
