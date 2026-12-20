@@ -214,3 +214,39 @@ collections:
                   - { name: nom, label: "Nom du réseau", widget: string, required: true }
                   - { name: lien, label: "Lien", widget: string, required: true, hint: "Adresse http(s) complète." }
           - { name: body, label: "Texte des partenaires", widget: markdown, required: false, modes: [raw, rich_text] }
+      - name: membres
+        label: "Membres (trombinoscope)"
+        file: "_rubriques/membres.md"
+        format: yaml-frontmatter
+        fields:
+          - { name: titre, label: "Titre", widget: string, required: true }
+          - { name: jeu, label: "Nom du jeu", widget: string, required: true }
+          - { name: jeu_consigne, label: "Consigne du jeu", widget: string, required: true }
+          - { name: jeu_compteur, label: "Libellé du compteur", widget: string, required: true }
+          - { name: jeu_cache, label: "Mention « nom caché »", widget: string, required: true }
+          - name: membres
+            label: "Membres"
+            label_singular: "Membre"
+            widget: list
+            required: true
+            summary: "{{fields.prenom}} {{fields.initiale}}"
+            fields:
+              - name: prenom
+                label: "Prénom"
+                widget: string
+                required: true
+                hint: "Prénom seulement — jamais le nom de famille (voir README, « Confidentialité du trombinoscope »)."
+              - name: initiale
+                label: "Initiale du nom"
+                widget: string
+                required: true
+                hint: "Une seule lettre."
+              - name: photo
+                label: "Photo"
+                widget: image
+                required: false
+                choose_url: false
+                media_folder: /photos/membres
+                public_folder: ./photos/membres
+                hint: "Nommer le fichier selon la convention prénom-initiales (ex. david-ln.jpg), sans nom complet — voir README."
+          - { name: body, label: "Texte des membres", widget: markdown, required: false, modes: [raw, rich_text] }
