@@ -162,12 +162,12 @@ membres:
     initiale: L
   - prenom: Laura
     initiale: J
-  - prenom: Lionel
-    initiale: C
-    photo: photos/membres/lionel-ct.jpg
   - prenom: Léa
     initiale: D
     photo: ./photos/membres/lea.jpg
+  - prenom: Lionel
+    initiale: C
+    photo: photos/membres/lionel-ct.jpg
   - prenom: Loïc
     initiale: L
     photo: photos/membres/loic-lc.jpg
