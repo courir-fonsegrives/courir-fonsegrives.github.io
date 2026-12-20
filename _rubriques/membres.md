@@ -257,6 +257,14 @@ membres:
   - prenom: Yann
     initiale: D
     photo: photos/membres/yann-dt.jpg
+  - prenom: Romain
+    initiale: G
+    photo: ./photos/membres/romain-ga.jpeg
+  - prenom: Irène
+    initiale: K
+  - prenom: Virginie
+    initiale: L
+    photo: ./photos/membres/virginie.jpg
 ---
 
 Les membres du club cette saison.
