@@ -44,15 +44,28 @@ Sveltia CMS couvre les neuf rubriques du site (déclarées dans `admin/config.ym
 
 **OAuth est désactivé volontairement** (`auth_methods: [token]`) : pas de Worker Cloudflare, seule la connexion par **token personnel (PAT)** est possible — bouton **« Sign In with Token »** sur l'écran de login (voir « Entretenir le pilote Sveltia » plus bas).
 
+**Conditions d'accès** :
+
+- Un compte GitHub.
+- Ce compte doit être **membre de l'organisation** [courir-fonsegrives](https://github.com/courir-fonsegrives) avec un **accès en écriture** au dépôt (rôle Write, Maintain ou Admin, directement ou via une équipe). Sinon, demandez à un mainteneur de vous l'accorder.
+
 Mode d'emploi :
 
 1. Ouvrez [l'admin](https://courir-fonsegrives.fr/admin/) (ou `admin/` sur une preview).
-2. Cliquez sur **« Sign In with Token »** et collez un PAT *fine-grained* limité à ce dépôt, avec **Contents** et **Pull requests** en lecture/écriture (sans la permission Pull requests, l'enregistrement échoue à la création de la PR). Ne partagez jamais ce token et ne le commitez pas.
-3. Ouvrez **Rubriques du site**, puis la rubrique voulue.
-4. Modifiez les champs. Pour une image, ajoutez ou remplacez le fichier dans `photos/` via le champ image, puis vérifiez sa description. Taille maximum : **2 Mio**.
-5. Cliquez sur **Enregistrer** : Sveltia crée une branche et une PR, sans commit direct sur `main`.
-6. Dans la PR, attendez les contrôles verts et ouvrez l'aperçu ajouté dans les commentaires. Vérifiez le rendu sur mobile et ordinateur portable.
-7. Un mainteneur relit puis fusionne la PR sur GitHub. Ne fusionnez pas vous-même.
+2. Cliquez sur **« Sign In with Token »**, puis sur le **lien de création de token** dans la boîte de dialogue : la page GitHub s'ouvre avec les champs **pré-remplis**.
+3. Vérifiez les champs pré-remplis, puis générez le token :
+   - **Resource owner** : `courir-fonsegrives` ;
+   - **Repository access** : *Only select repositories* → `courir-fonsegrives/courir-fonsegrives.github.io` ;
+   - **Permissions** (*Repository permissions*, bouton **Add permissions** si besoin) :
+     - **Contents** : Read and write ;
+     - **Pull requests** : Read and write (sans elle, l'enregistrement échoue à la création de la PR) ;
+     - **Metadata** : Read-only (ajoutée automatiquement, obligatoire).
+4. Copiez le token et collez-le dans la boîte de dialogue de l'admin. Ne le partagez jamais et ne le commitez pas.
+5. Ouvrez **Rubriques du site**, puis la rubrique voulue.
+6. Modifiez les champs. Pour une image, ajoutez ou remplacez le fichier dans `photos/` via le champ image, puis vérifiez sa description. Taille maximum : **2 Mio**.
+7. Cliquez sur **Enregistrer** : Sveltia crée une branche et une PR, sans commit direct sur `main`.
+8. Dans la PR, attendez les contrôles verts et ouvrez l'aperçu ajouté dans les commentaires. Vérifiez le rendu sur mobile et ordinateur portable.
+9. Un mainteneur relit puis fusionne la PR sur GitHub. Ne fusionnez pas vous-même.
 
 Les boutons de publication sont masqués dans Sveltia (`publish: false`, `direct_publish: false`), y compris sur une preview. **Masquer ces boutons ne remplace ni la protection de `main` ni une relecture humaine** — `main` est protégée par le ruleset `protect-main` (PR obligatoire, 1 review, squash uniquement) ; ces masquages s'y ajoutent sans s'y substituer.
 
