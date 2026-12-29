@@ -12,7 +12,7 @@ Site du club de course à pied de Quint-Fonsegrives, fabriqué avec Jekyll et pu
 
 **Première fois : créez votre token**
 
-1. Ouvrez ce lien : [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens/new?name=Sveltia+CMS&contents=write&pull_requests=write&metadata=read)
+1. Ouvrez ce lien : [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens/new?name=Sveltia+CMS&contents=write&pull_requests=write&statuses=read&metadata=read)
 2. Remplir chacun des champs avec les valeurs ci-dessous
 
 | Champ GitHub | Valeur |
@@ -25,6 +25,7 @@ Site du club de course à pied de Quint-Fonsegrives, fabriqué avec Jekyll et pu
 | **Permissions → Repository permissions** | |
 | ↳ **Contents** | **Read and write** |
 | ↳ **Pull requests** | **Read and write** |
+| ↳ **Commit statuses** | **Read** |
 | ↳ **Metadata** | **Read** |
 
 3. Cliquez sur **Generate token**
@@ -76,8 +77,11 @@ Cliquez sur **« Rubriques du site »**, puis choisissez :
 ### Enregistrer et publication
 
 1. Cliquez sur **« Enregistrer »** en haut à droite.
-2. C'est tout ! Un mainteneur du club recevra une notification, relira votre modification et la mettra en ligne.
-3. Vous recevrez une notification GitHub quand ce sera fait.
+2. Pour voir le résultat, attendez une à deux minutes, puis cliquez sur **« Voir l'aperçu »** dans la barre de l'éditeur. Tant que l'aperçu se prépare, le bouton est grisé.
+3. C'est tout ! Un mainteneur du club recevra une notification, relira votre modification et la mettra en ligne.
+4. Vous recevrez une notification GitHub quand ce sera fait.
+
+> **Pas de bouton d'aperçu ?** Rouvrez la rubrique. S'il manque toujours, votre token date peut-être d'avant l'ajout de la permission **Commit statuses : Read** : ajoutez-la dans [vos tokens GitHub](https://github.com/settings/personal-access-tokens).
 
 > **Pas de bouton « Publier » ?** C'est normal. Seuls les mainteneurs peuvent mettre le site à jour. Votre modification est en attente de relecture.
 
@@ -135,7 +139,7 @@ Ne modifiez pas `index.html`, `_config.yml`, `.github/workflows/` ou `gh-pages` 
 1. Ouvrez le fichier, cliquez sur le crayon **Edit this file**, changez le texte.
 2. Cliquez sur **Commit changes** en choisissant de créer une branche et une pull request (PR), sans commit direct sur `main`.
 3. Attendez le contrôle **Valider les contenus** sur la PR. S'il échoue, lisez le fichier et le champ indiqués, puis corrigez.
-4. Ouvrez le lien d'aperçu ajouté dans les commentaires de la PR et vérifiez le résultat.
+4. Ouvrez le lien d'aperçu ajouté dans les commentaires de la PR et vérifiez le résultat. Pour une modification faite dans Sveltia, le même lien est dans l'admin.
 5. Après relecture, fusionnez la PR. Le site est mis à jour environ une minute plus tard.
 
 ### Repères dans un fichier de rubrique

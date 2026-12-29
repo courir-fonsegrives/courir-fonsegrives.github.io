@@ -7,6 +7,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
+  pages: read
 
 concurrency:
   group: apercu-pr-${{ github.event.number }}
@@ -15,6 +17,13 @@ concurrency:
 env:
   PREVIEW_DIR: pr-preview/pr-${{ github.event.number }}
   PREVIEW_URL: https://${{ github.repository_owner }}.github.io/pr-preview/pr-${{ github.event.number }}/
+  # Sveltia finds the preview link through this commit status: keep the name in
+  # sync with preview_context in admin/config.yml.
+  STATUS_CONTEXT: apercu/preview
+  # The PR head, not github.sha, which is a temporary merge commit.
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   apercu:
@@ -22,6 +31,13 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
+      - name: Annoncer l'aperçu en préparation
+        if: github.event.action != 'closed'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" --silent \
+            -f state=pending -f context="$STATUS_CONTEXT" \
+            -f target_url="$RUN_URL" -f description="Aperçu en préparation"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Valider les contenus
@@ -83,3 +99,39 @@ jobs:
             } else if (!closed) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
             }
+
+      # Pushing to gh-pages is not enough: GitHub Pages then needs about a minute.
+      # A later push can supersede our Pages build, so any successful build that
+      # contains our commit counts.
+      - name: Attendre la mise en ligne de l'aperçu
+        if: github.event.action != 'closed'
+        run: |
+          pushed=$(gh api "repos/$GITHUB_REPOSITORY/commits/gh-pages" --jq .sha)
+          deadline=$((SECONDS + 480))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds?per_page=10" \
+              --jq '[.[] | select(.status == "built")][0].commit // empty') || built=
+            if [ -n "$built" ]; then
+              relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/$pushed...$built" --jq .status) || relation=
+              case "$relation" in
+                identical | ahead) echo "En ligne : $PREVIEW_URL"; exit 0 ;;
+              esac
+            fi
+            sleep 5
+          done
+          echo "::error::GitHub Pages n'a pas publié l'aperçu en 8 minutes."
+          exit 1
+
+      - name: Donner le lien de l'aperçu à Sveltia
+        if: always() && github.event.action != 'closed'
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = success ]; then
+            state=success url=$PREVIEW_URL description="Aperçu en ligne"
+          else
+            state=failure url=$RUN_URL description="L'aperçu n'a pas pu être publié"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" --silent \
+            -f state="$state" -f context="$STATUS_CONTEXT" \
+            -f target_url="$url" -f description="$description"
