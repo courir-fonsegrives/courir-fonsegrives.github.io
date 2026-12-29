@@ -7,10 +7,12 @@ backend:
   # OAuth désactivé volontairement : accès uniquement par token (PAT),
   # sans Worker Cloudflare. Ne pas réintroduire base_url sans décision inverse.
   auth_methods: [token]
+  # Statut de commit posté par .github/workflows/apercu-pr.yml : garder le même nom.
+  preview_context: apercu/preview
 
 app_title: "Courir Fonsegrives"
 site_url: "https://courir-fonsegrives.fr/"
-show_preview_links: false
+show_preview_links: true
 
 publish_mode:
   type: editorial_workflow
@@ -46,6 +48,7 @@ collections:
       - name: home
         label: "Accueil"
         file: "_rubriques/accueil.md"
+        preview_path: "/"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -64,6 +67,7 @@ collections:
       - name: walk
         label: "Balade de la Saune"
         file: "_rubriques/balade.md"
+        preview_path: "/#balade"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -82,6 +86,7 @@ collections:
       - name: presentation
         label: "Présentation"
         file: "_rubriques/presentation.md"
+        preview_path: "/#presentation"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -89,6 +94,7 @@ collections:
       - name: mentions
         label: "Mentions légales"
         file: "_rubriques/mentions.md"
+        preview_path: "/#mentions"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -128,6 +134,7 @@ collections:
       - name: semaine
         label: "Semaine"
         file: "_rubriques/semaine.md"
+        preview_path: "/#semaine"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -149,6 +156,7 @@ collections:
       - name: adhesion
         label: "Adhésion"
         file: "_rubriques/adhesion.md"
+        preview_path: "/#adherer"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -165,6 +173,7 @@ collections:
       - name: bureau
         label: "Bureau"
         file: "_rubriques/bureau.md"
+        preview_path: "/#bureau"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -191,6 +200,7 @@ collections:
       - name: partenaires
         label: "Partenaires"
         file: "_rubriques/partenaires.md"
+        preview_path: "/#partenaires"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
@@ -225,6 +235,7 @@ collections:
       - name: membres
         label: "Membres (trombinoscope)"
         file: "_rubriques/membres.md"
+        preview_path: "/#membres"
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
