@@ -187,6 +187,7 @@ membres:
     photo: photos/membres/melanie-as.jpg
   - prenom: Montserrat
     initiale: R
+    photo: ./photos/membres/montse.jpg
   - prenom: Nadia
     initiale: M
     photo: photos/membres/nadia-mk.jpg
