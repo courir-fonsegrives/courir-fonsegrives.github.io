@@ -76,14 +76,14 @@ Cliquez sur **« Rubriques du site »**, puis choisissez :
 
 ### Enregistrer et publication
 
-1. Cliquez sur **« Enregistrer »** en haut à droite.
+1. Cliquez sur **« Enregistrer »** en haut à droite, puis sur **« Envoyer en révision »** quand Sveltia le propose.
 2. Pour voir le résultat, attendez une à deux minutes, puis cliquez sur **« Voir l'aperçu »** dans la barre de l'éditeur. Tant que l'aperçu se prépare, le bouton est grisé.
-3. C'est tout ! Un mainteneur du club recevra une notification, relira votre modification et la mettra en ligne.
-4. Vous recevrez une notification GitHub quand ce sera fait.
+3. Un mainteneur du club relit votre modification et l'approuve. Elle passe alors au statut **« Prêt »**.
+4. Cliquez sur **« Publier »**, ou laissez le mainteneur le faire. Le site est à jour quelques minutes plus tard.
 
 > **Pas de bouton d'aperçu ?** Rouvrez la rubrique. S'il manque toujours, votre token date peut-être d'avant l'ajout de la permission **Commit statuses : Read** : ajoutez-la dans [vos tokens GitHub](https://github.com/settings/personal-access-tokens).
 
-> **Pas de bouton « Publier » ?** C'est normal. Seuls les mainteneurs peuvent mettre le site à jour. Votre modification est en attente de relecture.
+> **Pas de bouton « Publier », ou publication refusée ?** Votre modification n'est pas encore approuvée. Passer soi-même au statut « Prêt » ne suffit pas : GitHub exige l'accord d'une autre personne. Toute nouvelle modification demande une nouvelle approbation.
 
 ### Règles à connaître
 
@@ -131,6 +131,13 @@ Ne modifiez pas `index.html`, `_config.yml`, `.github/workflows/` ou `gh-pages` 
 | `membres.md` | Trombinoscope et jeu « Qui est-ce ? » |
 | `partenaires.md` | Partenaires, logos et liens |
 | `mentions.md` | Mentions légales : éditeur, publication, hébergeur |
+
+### Relire et publier depuis Sveltia
+
+1. Dans [l'admin](https://courir-fonsegrives.fr/admin/), ouvrez **« Flux éditorial »**, puis la modification à relire.
+2. Vérifiez l'aperçu avec **« Voir l'aperçu »**.
+3. Cliquez sur **« Réviser »**, puis sur **« Approuver »** ou **« Demander des modifications »**. Approuver ici approuve aussi la PR sur GitHub.
+4. Une fois la modification au statut **« Prêt »**, cliquez sur **« Publier »** : la PR est fusionnée et le site se met à jour.
 
 ### Modifier un fichier directement (sans Sveltia)
 
