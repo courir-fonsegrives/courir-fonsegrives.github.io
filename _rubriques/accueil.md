@@ -5,7 +5,6 @@ chapo: |-
 
   **Nouveauté 2027 à Quint-Fonsegrives : l'organisation d'une backyard:** 
   **🏃‍♀️🏃‍♂️LES 24H DE LA QUINTYARD**
-  ![](https://static.wixstatic.com/media/ef6d52_dc7340715f1c4fd1b78066d624ecf8a5~mv2.png/v1/fill/w_1122,h_1402,al_c,q_90,enc_auto/affiche.png)
 
   Notre association s'allie à Sacha, Florian et Greg, 3 jeunes motivés qui organisent cette expérience sportive les 8-9 mai 2027.
 
