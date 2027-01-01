@@ -97,7 +97,10 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
 .in{max-width:72rem;margin-inline:auto}
 .lede{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.5;max-width:33em}
 .txt{max-width:33em}
-.txt>p+p{margin-top:1rem}
+:is(.txt,.lede)>:is(p,ul,ol)+:is(p,ul,ol){margin-top:1rem}
+:is(.txt,.lede) :is(ul,ol){padding-left:1.3rem}
+:is(.txt,.lede)>ul{list-style:disc}
+:is(.txt,.lede) li+li{margin-top:.5rem}
 
 /* Contextes de couleur. L'ordre compte : .b, .y et .n passent après .w. */
 .w{background:#fff;color:var(--ink)}
@@ -136,7 +139,7 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
 
 /* La semaine */
 .times{list-style:none;padding:0;border-top:3px solid var(--blue)}
-.times li{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:.25rem 3rem;align-items:baseline;padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--line-w)}
+.times>li{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:.25rem 3rem;align-items:baseline;padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--line-w)}
 .times h3{font-size:clamp(2.6rem,5vw,4rem);line-height:.9;white-space:nowrap}
 .week .btn{margin-top:2rem}
 .times+.txt{margin-top:1.5rem}
@@ -203,7 +206,7 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--m)}
 
 /* Les partenaires */
 .partners{list-style:none;padding:0;margin-top:2rem}
-.partners li{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1.25rem clamp(2rem,5vw,4rem);align-items:center;border-top:3px solid var(--blue);padding:1.75rem 0}
+.partners>li{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1.25rem clamp(2rem,5vw,4rem);align-items:center;border-top:3px solid var(--blue);padding:1.75rem 0}
 .partners img{display:block;max-width:100%;max-height:24rem;width:auto;height:auto}
 .partners h3{margin-bottom:.4rem}
 .partners p{max-width:33em}
@@ -226,8 +229,8 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   .top{top:-3.55rem;padding-bottom:0}
   .top nav{width:calc(100% + .5rem);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:2rem;mask-image:linear-gradient(to right,#000 calc(100% - 2rem),transparent);font-size:.9rem}
   .top nav a{white-space:nowrap}
-  .times li,.balade .in,.join .g{grid-template-columns:minmax(0,1fr)}
-  .partners li{grid-template-columns:minmax(0,1fr)}
+  .times>li,.balade .in,.join .g{grid-template-columns:minmax(0,1fr)}
+  .partners>li{grid-template-columns:minmax(0,1fr)}
   .partners img{max-height:20rem}
   .balade img{width:min(15rem,60vw)}
 }
@@ -259,7 +262,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
   <img class="ph" src="{{ accueil.photo }}" width="1200" height="800" alt="{{ accueil.photo_description }}" fetchpriority="high">
   <div class="cap">
     <h1>{{ accueil.titre }}</h1>
-    <p class="lede">{{ accueil.chapo }}</p>
+    <div class="lede">{{ accueil.chapo | markdownify }}</div>
     <a class="btn" href="mailto:{{ bureau.email }}?subject=S%C3%A9ance%20d%27essai">{{ accueil.bouton }}</a>
   </div>
 </div>
@@ -345,7 +348,7 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
       <div>{% if p.site %}<a href="{{ p.site }}">{% endif %}<img src="{{ p.logo }}" alt="{{ p.nom }}" loading="lazy">{% if p.site %}</a>{% endif %}</div>
       <div>
         <h3>{{ p.nom }}</h3>
-        <p>{{ p.texte }}</p>
+        <div class="txt">{{ p.texte | markdownify }}</div>
         {%- if p.site %}<a class="site" href="{{ p.site }}">{{ p.site | remove: "https://" | remove: "http://" }}</a>{% endif %}
         {%- if p.reseaux %}
         <p class="reseaux">{% for r in p.reseaux %}<a href="{{ r.lien }}">{% include icone-reseau.html nom=r.nom %}{{ r.nom }}</a>{% endfor %}</p>
