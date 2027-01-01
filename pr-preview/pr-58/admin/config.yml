@@ -9,6 +9,8 @@ backend:
   auth_methods: [token]
   # Statut de commit posté par .github/workflows/apercu-pr.yml : garder le même nom.
   preview_context: apercu/preview
+  # main n'accepte que les fusions « squash » : sans cette option, « Publier » échoue.
+  squash_merges: true
 
 app_title: "Courir Fonsegrives"
 site_url: "https://courir-fonsegrives.fr/"
@@ -42,8 +44,7 @@ media_libraries:
 collections:
   - name: rubriques
     label: "Rubriques du site"
-    description: "Rubriques du site couvertes par Sveltia. Après relecture, un mainteneur fusionne la PR sur GitHub."
-    publish: false
+    description: "Rubriques du site couvertes par Sveltia. Une fois relue et approuvée, une modification se met en ligne avec le bouton « Publier »."
     files:
       - name: home
         label: "Accueil"
