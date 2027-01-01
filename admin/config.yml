@@ -53,7 +53,7 @@ collections:
         format: yaml-frontmatter
         fields:
           - { name: titre, label: "Titre", widget: string, required: true }
-          - { name: chapo, label: "Introduction", widget: text, required: true }
+          - { name: chapo, label: "Introduction", widget: markdown, required: true, modes: [raw, rich_text] }
           - { name: bouton, label: "Texte du bouton", widget: string, required: true }
           - name: photo
             label: "Photo"
@@ -221,7 +221,7 @@ collections:
                 media_folder: /photos/partenaires
                 public_folder: ./photos/partenaires
                 hint: "Déposer dans photos/partenaires/, sans dimensions dans le fichier."
-              - { name: texte, label: "Description", widget: text, required: true }
+              - { name: texte, label: "Description", widget: markdown, required: true, modes: [raw, rich_text] }
               - { name: site, label: "Site", widget: string, required: false, hint: "Adresse http(s) complète, facultatif." }
               - name: reseaux
                 label: "Réseaux sociaux"
