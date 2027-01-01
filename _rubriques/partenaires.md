@@ -13,10 +13,10 @@ partenaires:
         lien: https://www.facebook.com/Crystal.Cyan.Creation
       - nom: Telegram
         lien: https://t.me/Crystal_Cyan_Creation
-  - nom: Valentin RUMEAU
+  - nom: Valentin RUMEAU chercheur et responsable de la performance sportive
     logo: ./photos/partenaires/ValentinRumeau.png
     texte: |-
-      Je suis chercheur et responsable de la performance sportive depuis une dizaine d'années. Je propose trois pôles d'accompagnement : 
+      Je propose trois pôles d'accompagnement : 
       - optimisation de la performance neurocognitive (Développement des capacités neurocognitives impliquées dans la performance sportive, scolaire, professionnelle et dans la vie quotidienne), 
       - réhabilitation neurocognitive (Prévention des blessures récidivantes et/ou chroniques ainsi que restauration des capacités neurocognitives altérées après une blessure, une commotion, une opération ou un traumatisme) 
       - préparation physique.
