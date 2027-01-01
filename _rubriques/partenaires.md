@@ -20,8 +20,11 @@ partenaires:
       - optimisation de la performance neurocognitive (Développement des capacités neurocognitives impliquées dans la performance sportive, scolaire, professionnelle et dans la vie quotidienne), 
       - réhabilitation neurocognitive (Prévention des blessures récidivantes et/ou chroniques ainsi que restauration des capacités neurocognitives altérées après une blessure, une commotion, une opération ou un traumatisme) 
       - préparation physique.
+
       Pour une séance de 40 à 60 minutes, le tarif est de 55 euros pour les adhérents (hors adhésion : 65 euros). 
+
       La réalisation d'un bilan neurocognitif (profilage de vos capacités neurocognitives) dure 1 heure et est facturée 105 euros pour les adhérents (hors adhésion 115 euros). Le bilan permet une meilleure connaissance de vos modes d'actions et d'expliquer des gênes chroniques.
+
       Au plaisir de vous accompagner !
     site: https://valentinrumeau.fr/
   - nom: Flora Nguyen Praticienne en Acupuncture et Massages
