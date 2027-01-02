@@ -65,6 +65,24 @@ collections:
           - { name: photo_description, label: "Description de la photo", widget: text, required: true }
           - { name: titre_onglet, label: "Titre de l’onglet", widget: string, required: true }
           - { name: description_moteurs, label: "Description pour les moteurs de recherche", widget: text, required: true }
+      - name: race
+        label: "Course annoncée"
+        file: "_rubriques/course.md"
+        preview_path: "/"
+        format: yaml-frontmatter
+        fields:
+          - { name: afficher, label: "Afficher l’affiche sur l’accueil", widget: boolean, required: false, default: true, hint: "Décochez une fois la course passée. Pour la course suivante, remplacez l’affiche, les textes et l’adresse, puis recochez." }
+          - name: affiche
+            label: "Affiche"
+            widget: image
+            required: true
+            choose_url: false
+            media_folder: /photos/courses
+            public_folder: ./photos/courses
+            hint: "En hauteur de préférence, environ 900 px de large."
+          - { name: affiche_description, label: "Description de l’affiche", widget: text, required: true, hint: "Ce que dit l’affiche (nom, date, lieu), pour les personnes qui ne la voient pas." }
+          - { name: texte, label: "Petit texte sous l’affiche", widget: string, required: true, hint: "Quelques mots, par exemple « Notre course »." }
+          - { name: site, label: "Adresse du site de la course", widget: string, required: true, hint: "Adresse http(s) complète. Un clic sur l’affiche y mène." }
       - name: walk
         label: "Balade de la Saune"
         file: "_rubriques/balade.md"

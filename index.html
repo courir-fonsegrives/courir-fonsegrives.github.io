@@ -1,6 +1,7 @@
 ---
 ---
 {%- assign accueil = site.rubriques | where: "slug", "accueil" | first -%}
+{%- assign course = site.rubriques | where: "slug", "course" | first -%}
 {%- assign presentation = site.rubriques | where: "slug", "presentation" | first -%}
 {%- assign semaine = site.rubriques | where: "slug", "semaine" | first -%}
 {%- assign balade = site.rubriques | where: "slug", "balade" | first -%}
@@ -244,10 +245,21 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
 .cap{position:relative;z-index:1;justify-self:start;width:min(100%,calc(max(var(--m),50% - 36rem) + 43rem));background:var(--blue);padding:clamp(1.5rem,3vw,2.25rem) clamp(1.5rem,3vw,3rem) clamp(2rem,4vw,3rem) max(var(--m),calc(50% - 36rem))}
 .cap h1{font-size:clamp(2.75rem,4.6vw,4.25rem);line-height:.92;margin-bottom:1rem}
 .cap .btn{margin-top:1.5rem}
+/* L'affiche de la course annoncée, scotchée sur la photo. 42vh : une affiche haute tient dans la photo sur un écran bas. */
+.course{position:absolute;z-index:2;top:clamp(1.5rem,5vh,3.5rem);right:max(var(--m),calc(50% - 36rem));width:min(clamp(13rem,22vw,19rem),42vh);padding:.55rem .55rem 0;background:#fff;color:var(--navy);text-decoration:none;transform:rotate(2.2deg);box-shadow:0 .6rem 1.4rem rgba(0,20,32,.45);transition:transform .25s var(--ease)}
+.course::before{content:"";position:absolute;z-index:1;top:-.8rem;left:50%;width:5rem;height:1.5rem;margin-left:-2.5rem;background:rgba(255,212,0,.9);transform:rotate(-4deg)}
+.course img{display:block;width:100%;height:auto}
+.course span{display:block;font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1;text-transform:uppercase;text-align:center;text-wrap:balance;overflow-wrap:anywhere;padding:.55rem 0 .65rem}
+.course:active{transform:rotate(2.2deg) scale(.98)}
+@media (hover:hover) and (pointer:fine){.course:hover{transform:none}.course:active{transform:scale(.98)}}
+@media (max-width:1000px){.course{width:min(11rem,42vh)}.course span{font-size:1.5rem}}
 @media (max-width:820px){
   .hero{display:block;min-height:0;background:var(--blue)}
   .ph{position:static;height:auto;aspect-ratio:3/2}
   .cap{width:auto;padding:1.5rem var(--m) 3rem}
+  .course{top:1.25rem;width:min(34vw,13rem);padding:.35rem .35rem 0}
+  .course span{font-size:1.25rem;padding:.35rem 0 .4rem}
+  .course::before{top:-.55rem;width:3.5rem;height:1.1rem;margin-left:-1.75rem}
 }
 </style>
 </head>
@@ -265,6 +277,9 @@ footer{padding:1.25rem max(var(--m),calc(50% - 36rem)) 2.25rem;font-size:.9rem;d
     <div class="lede">{{ accueil.chapo | markdownify }}</div>
     <a class="btn" href="mailto:{{ bureau.email }}?subject=S%C3%A9ance%20d%27essai">{{ accueil.bouton }}</a>
   </div>
+  {%- if course.afficher %}
+  <a class="course" href="{{ course.site }}"><img src="{{ course.affiche }}" alt="{{ course.affiche_description | escape }}"><span>{{ course.texte }}</span></a>
+  {%- endif %}
 </div>
 
 <section class="w about" id="presentation"><div class="in">
