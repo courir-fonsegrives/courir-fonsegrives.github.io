@@ -30,11 +30,11 @@ partenaires:
   - nom: Flora Nguyen Praticienne en Acupuncture et Massages
     logo: ./photos/partenaires/flora.gif
     texte: |-
-      "J’accompagne de nombreux maux au quotidien à l’aide de l’acupuncture et des massages thérapeutiques :
+      J’accompagne de nombreux maux au quotidien à l’aide de l’acupuncture et des massages thérapeutiques :
        - Troubles musculaires : lombalgie, sciatique…
        - Troubles articulaires et inflammatoires : entorse, tendinite…
        - Symptômes du quotidien : anxiété, fatigue, stress, troubles du sommeil.
-       - Troubles internes : inconforts digestifs, accompagnement à l’arrêt du tabac."
+       - Troubles internes : inconforts digestifs, accompagnement à l’arrêt du tabac.
     site: https://flora-nguyen.fr/
 ---
 
