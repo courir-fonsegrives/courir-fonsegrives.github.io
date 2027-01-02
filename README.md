@@ -44,6 +44,7 @@ Cliquez sur **« Rubriques du site »**, puis choisissez :
 | Rubrique | Ce que vous pouvez changer |
 |---|---|
 | Accueil | Photo, titre, introduction, bouton du haut |
+| Course annoncée | Affiche posée sur la photo d'accueil, petit texte dessous, lien vers le site de la course |
 | Présentation | Texte de présentation du club |
 | Semaine | Sorties de la semaine (jour, horaire, description) |
 | Balade de la Saune | Date, affiche, texte, lien du site |
@@ -73,6 +74,12 @@ Cliquez sur **« Rubriques du site »**, puis choisissez :
 4. Cliquez sur la **poubelle** pour supprimer un élément
 
 **Champs groupés** (éditeur, directeur de publication, hébergeur dans Mentions légales) : dépliez le groupe en cliquant dessus, puis remplissez chaque sous-champ.
+
+### Annoncer une course
+
+Dans **« Course annoncée »**, remplacez l'affiche, sa description, le petit texte et l'adresse du site, puis cochez **« Afficher l'affiche sur l'accueil »**.
+
+Rien ne disparaît tout seul après la course : décochez la case pour retirer l'affiche. Les champs restent prêts pour la course suivante.
 
 ### Enregistrer et publication
 
@@ -105,8 +112,8 @@ Cliquez sur **« Rubriques du site »**, puis choisissez :
 
 ### Structure du dépôt
 
-- `_rubriques/` : les textes et les listes (9 fichiers, voir tableau ci-dessous)
-- `photos/` : les images, rangées par usage (`bureau/`, `membres/`, `partenaires/`, etc.)
+- `_rubriques/` : les textes et les listes (10 fichiers, voir tableau ci-dessous)
+- `photos/` : les images, rangées par usage (`bureau/`, `courses/`, `membres/`, `partenaires/`, etc.)
 - `documents/` : les PDF à télécharger
 - `index.html` : mise en page et assemblage des rubriques
 - `_config.yml` : configuration de Jekyll
@@ -118,11 +125,12 @@ Cliquez sur **« Rubriques du site »**, puis choisissez :
 
 Ne modifiez pas `index.html`, `_config.yml`, `.github/workflows/` ou `gh-pages` pour changer un contenu.
 
-### Les neuf rubriques (fichiers)
+### Les dix rubriques (fichiers)
 
 | Fichier dans `_rubriques/` | Contenu |
 |---|---|
 | `accueil.md` | Photo, titre, introduction et bouton du haut |
+| `course.md` | Course annoncée : affiche sur la photo d'accueil |
 | `presentation.md` | Présentation du club |
 | `semaine.md` | Sorties de la semaine |
 | `balade.md` | Balade de la Saune |

@@ -9,6 +9,7 @@ MEDIA_FIELDS = %w[photo affiche logo].freeze
 URL_FIELDS = %w[site lien strava].freeze
 REQUIRED_FIELDS = {
   "accueil" => %w[titre chapo bouton photo photo_description titre_onglet description_moteurs],
+  "course" => %w[affiche affiche_description texte site],
   "presentation" => %w[titre],
   "semaine" => %w[titre sorties],
   "balade" => %w[titre date_course affiche affiche_description site bouton],
