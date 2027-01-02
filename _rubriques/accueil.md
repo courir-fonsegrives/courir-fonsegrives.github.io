@@ -1,6 +1,6 @@
 ---
 titre: Le samedi matin, quelque part entre la Saune et Lauzerville
-chapo: Courir Fonsegrives est le club de course à pied de Quint-Fonsegrives. Deux sorties proposées chaque semaine, au départ de la salle Patrick Pépi.
+chapo: Courir Fonsegrives est le club de course à pied de Quint-Fonsegrives. Deux sorties proposées chaque semaine, au départ du [complexe Patrick Pépi](https://www.google.com/maps/place/Complexe+Patrick+P%C3%A9pi/@43.5857463,1.5300055,17z/data=!3m2!4b1!5s0x12ae96324ee713f5:0x103dba27ffc43b7c!4m6!3m5!1s0x12ae97004bee690b:0xdcfbfb995067b61b!8m2!3d43.5857424!4d1.5325804!16s%2Fg%2F11vjy12h8s!5m1!1e1?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D).
 bouton: Écrire au club pour courir samedi, 9 h
 photo: photos/accueil.jpg
 photo_description: Des coureurs sur l'herbe, à l'automne, vus à hauteur de jambes.
